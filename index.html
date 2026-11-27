@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chợ Cày Đề · Chợ tài liệu sinh viên có kiểm duyệt (Prototype Concept C)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F4F0E8;
+  --border: #E7E2D8;
+  --border-strong: #D4CCC0;
+  --text: #181C2E;
+  --text-muted: #5B6275;
+  --text-light: #7D8496;
+
+  --indigo: #2B3A8C;
+  --indigo-600: #3730A3;
+  --indigo-dark: #1E2563;
+  --indigo-soft: #EEF1FC;
+
+  --amber: #D97706;
+  --amber-bright: #F59E0B;
+  --amber-soft: #FEF3C7;
+  --amber-border: #FCD34D;
+
+  --emerald: #059669;
+  --emerald-soft: #D1FAE5;
+  --emerald-border: #6EE7B7;
+
+  --rose: #DC2626;
+  --rose-soft: #FEE2E2;
+
+  --shadow-sm: 0 2px 8px rgba(30, 37, 99, 0.05);
+  --shadow-md: 0 8px 24px rgba(30, 37, 99, 0.09);
+  --shadow-lg: 0 18px 44px rgba(24, 28, 46, 0.16);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+a {
+  color: var(--indigo);
+  text-decoration: none;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-600) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 4px 12px rgba(43, 58, 140, 0.28);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--amber-bright);
+  border: 2px solid #fff;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--indigo-dark);
+  letter-spacing: -0.2px;
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: var(--surface-soft);
+  color: var(--indigo-dark);
+}
+
+.nav-btn.active {
+  background: var(--indigo);
+  color: #fff;
+}
+
+.nav-count {
+  background: var(--amber-bright);
+  color: #181C2E;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-qr {
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  color: #92400E;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-qr:hover {
+  background: #FDE68A;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px 16px 90px;
+}
+
+/* ===== HERO MARKETPLACE ===== */
+.hero {
+  background: linear-gradient(135deg, #1E2563 0%, #2B3A8C 55%, #3730A3 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 24px 24px 22px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0) 70%);
+  pointer-events: none;
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FDE68A;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  margin: 0 0 8px 0;
+  font-size: clamp(21px, 3.2vw, 30px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.hero p {
+  margin: 0;
+  color: #E0E7FF;
+  font-size: 14px;
+  max-width: 660px;
+}
+
+.hero-split-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-width: 250px;
+  max-width: 310px;
+}
+
+.split-bar {
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  display: flex;
+  margin: 8px 0;
+}
+
+.split-bar .seller {
+  background: #34D399;
+}
+
+.split-bar .platform {
+  background: var(--amber-bright);
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-pill strong {
+  color: #FDE68A;
+}
+
+/* ===== SEARCH & FILTERS ===== */
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--indigo);
+  background: #fff;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+}
+
+.select-ctrl {
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.chip-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.chip {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.chip.active {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.chip.format.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+/* ===== MARKETPLACE GRID ===== */
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .doc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.doc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #C7D2FE;
+}
+
+.doc-thumb {
+  background: linear-gradient(135deg, #EEF1FC 0%, #FAF8F4 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.mini-sheet {
+  width: 58px;
+  height: 76px;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mini-line {
+  height: 4px;
+  border-radius: 2px;
+  background: #CBD5E1;
+}
+
+.mini-line.accent {
+  background: var(--indigo);
+  width: 72%;
+  height: 5px;
+}
+
+.mini-line.amber {
+  background: var(--amber-bright);
+  width: 55%;
+}
+
+.thumb-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.badge-code {
+  background: var(--indigo-soft);
+  color: var(--indigo-dark);
+}
+
+.badge-verified {
+  background: var(--emerald-soft);
+  color: #065F46;
+}
+
+.badge-pending {
+  background: var(--amber-soft);
+  color: #92400E;
+}
+
+.badge-format-open {
+  background: #FEF3C7;
+  color: #9A3412;
+}
+
+.badge-format-mcq {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.badge-format-essay {
+  background: #EDE9FE;
+  color: #5B21B6;
+}
+
+.badge-preview {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.doc-body {
+  padding: 13px 14px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doc-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.32;
+  cursor: pointer;
+}
+
+.doc-title:hover {
+  color: var(--indigo);
+}
+
+.doc-meta-line {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.seller-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.seller-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: #fff;
+  font-weight: 800;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.stars {
+  color: var(--amber-bright);
+  letter-spacing: 0.5px;
+}
+
+.doc-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.price-block .price {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--indigo-dark);
+  line-height: 1.1;
+}
+
+.price-block .split-note {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--indigo);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--indigo-dark);
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: #fff;
+}
+
+.btn-amber:hover {
+  background: #B45309;
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--indigo);
+  border: 1.5px solid var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.btn-emerald {
+  background: var(--emerald);
+  color: #fff;
+}
+
+/* ===== MODALS ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.62);
+  backdrop-filter: blur(4px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modal-card.narrow {
+  max-width: 560px;
+}
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+}
+
+.modal-close {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-body {
+  padding: 16px 18px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ===== PREVIEW PAPER ===== */
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.preview-tab {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.preview-tab.active {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.preview-sheet {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.watermark {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: rgba(43, 58, 140, 0.35);
+  border: 1px dashed rgba(43, 58, 140, 0.35);
+  padding: 2px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.preview-sheet h4 {
+  margin: 0 0 8px 0;
+  color: var(--indigo-dark);
+  font-size: 15px;
+}
+
+.preview-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.preview-sheet th, .preview-sheet td {
+  border: 1px solid #CBD5E1;
+  padding: 7px 9px;
+  text-align: left;
+}
+
+.preview-sheet th {
+  background: #EEF1FC;
+  color: var(--indigo-dark);
+}
+
+.locked-wrap {
+  position: relative;
+  min-height: 220px;
+}
+
+.locked-blur {
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.locked-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: rgba(250, 248, 244, 0.72);
+  border-radius: 12px;
+}
+
+/* ===== SPLIT BREAKDOWN BOX ===== */
+.split-box {
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.split-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 13.5px;
+}
+
+.split-row.total {
+  border-top: 1px dashed var(--border-strong);
+  margin-top: 6px;
+  padding-top: 9px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* ===== SELLER DASHBOARD ===== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.kpi-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--indigo-dark);
+  margin: 4px 0 2px;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--indigo-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 13.5px;
+  background: #fff;
+}
+
+.field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+/* ===== STAR PICKER & REVIEWS ===== */
+.star-picker {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.star-btn {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  color: #CBD5E1;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.star-btn.on {
+  color: var(--amber-bright);
+}
+
+.review-item {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+/* ===== MOBILE BOTTOM BAR ===== */
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .brand-title {
+    font-size: 15px;
+  }
+  .brand-sub {
+    font-size: 10.5px;
+  }
+  .btn-qr {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .container {
+    padding: 12px 12px 90px;
+  }
+  .hero {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .hero-top > div {
+    min-width: 0;
+    width: 100%;
+  }
+  .hero-split-card {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .stat-pill {
+    font-size: 11.5px;
+    padding: 5px 9px;
+    max-width: 100%;
+  }
+  .search-box {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .select-ctrl {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .doc-footer {
+    flex-wrap: wrap;
+  }
+  .nav-tabs {
+    display: none;
+  }
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    justify-content: space-around;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  }
+  .m-nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .m-nav-btn.active {
+    color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #181C2E;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 120;
+  box-shadow: var(--shadow-lg);
+  max-width: 92vw;
+  text-align: center;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+.footer-disclaimer {
+  margin-top: 26px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.dash-table th, table.dash-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+table.dash-table th {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ===== UPLOAD & IMAGE PREVIEW ===== */
+.upload-slot {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.upload-file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1.5px solid var(--border-strong);
+  color: var(--indigo-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.upload-file-label:hover {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.upload-preview-wrap {
+  position: relative;
+  margin-top: 8px;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.upload-thumb {
+  display: block;
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  object-fit: contain;
+}
+
+.upload-remove-btn {
+  margin-top: 6px;
+  border: 1px solid #FCA5A5;
+  background: var(--rose-soft);
+  color: var(--rose);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  background: var(--indigo-soft);
+  border: 1px solid #C7D2FE;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--indigo-dark);
+}
+
+.preview-img-wrap {
+  position: relative;
+  margin: 8px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.preview-img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.watermark-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(43, 58, 140, 0.14);
+  transform: rotate(-18deg);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.mini-sheet.has-img {
+  padding: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mini-sheet.has-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.mini-page-tag {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: rgba(30, 37, 99, 0.86);
+  color: #fff;
+  font-size: 7.5px;
+  font-weight: 800;
+  text-align: center;
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+
+.btn-reset-mini {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.btn-reset-mini:hover {
+  border-color: var(--indigo);
+  color: var(--indigo-dark);
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" data-action="go-market">
+        <div class="brand-mark">CC</div>
+        <div>
+          <div class="brand-title">Chợ Cày Đề</div>
+          <div class="brand-sub">Concept C · Sàn C2C kiểm duyệt 80/20</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view-btn="market">🛒 Chợ tài liệu</button>
+        <button class="nav-btn" data-view-btn="purchases">📂 Tủ đã mua <span id="purchases-count" class="nav-count">0</span></button>
+        <button class="nav-btn" data-view-btn="seller">💼 Kênh người bán (80%)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main" class="container"></main>
+
+  <footer class="container" style="padding-top:0;padding-bottom:92px;">
+    <div class="footer-disclaimer">
+      <div>
+        <strong>Chợ Cày Đề (Prototype Concept C)</strong> · Dự án độc lập của nhóm sinh viên môn Tư duy thiết kế (lớp 26C1INF50922310), không liên kết với bất kỳ trường đại học nào.
+      </div>
+      <div>
+        Số liệu, tên giảng viên và giao dịch trên trang là <strong>dữ liệu mẫu mô phỏng</strong> (không thu tiền thật).
+        <button type="button" class="btn-reset-mini" data-action="reset-demo">🔄 Đặt lại dữ liệu mẫu</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Điều hướng di động">
+    <button class="m-nav-btn active" data-view-btn="market"><span>🛒</span><span>Chợ</span></button>
+    <button class="m-nav-btn" data-view-btn="purchases"><span>📂</span><span>Đã mua</span></button>
+    <button class="m-nav-btn" data-view-btn="seller"><span>💼</span><span>Người bán</span></button>
+  </nav>
+
+  <!-- Modal 1: Chi tiết & 2 trang xem trước -->
+  <div id="doc-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong style="color:var(--indigo-dark);">Chi tiết tài liệu &amp; Trình đọc 2 trang xem trước</strong>
+        <button class="modal-close" data-action="close-doc" aria-label="Đóng">×</button>
+      </div>
+      <div id="doc-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Thanh toán mô phỏng 20% / 80% -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <strong style="color:var(--indigo-dark);">Thanh toán mô phỏng (Phí sàn 20% · Tác giả 80%)</strong>
+        <button class="modal-close" data-action="close-checkout" aria-label="Đóng">×</button>
+      </div>
+      <div id="checkout-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Báo cáo bản quyền / sai sót -->
+  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <strong style="color:var(--rose);">🚩 Báo cáo sai sót hoặc bản quyền</strong>
+        <button class="modal-close" data-action="close-report" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="report-form">
+          <div class="field" style="margin-bottom:10px;">
+            <label>Lý do báo cáo</label>
+            <select required>
+              <option value="copyright">Nghi ngờ sao chép giáo trình / slide có bản quyền</option>
+              <option value="mismatch">2 trang xem trước không khớp nội dung mô tả</option>
+              <option value="error">Sai công thức hoặc sai đáp án giải thích</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Chi tiết cần kiểm duyệt lại</label>
+            <textarea required placeholder="Ghi rõ trang hoặc câu hỏi bị sai..."></textarea>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" data-action="close-report">Hủy</button>
+            <button type="submit" class="btn btn-primary">Gửi báo cáo (Mô phỏng)</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+// Dữ liệu mẫu minh họa cho Prototype Concept C — Chợ Cày Đề
+// Lưu ý: Tên giảng viên là tên giả lập (mẫu) để tuân thủ lưu ý pháp lý STEEP.
+
+window.CHO_CAY_DE_INITIAL = {
+  currentUser: {
+    name: "Minh Thư",
+    cohort: "K49",
+    major: "Tài chính doanh nghiệp",
+    initials: "MT"
+  },
+  docs: [
+    {
+      id: "doc-fin2101-01",
+      code: "FIN2101",
+      subject: "Tài chính doanh nghiệp 1",
+      title: "Sổ tay Đề mở TVM & Hoạch định vốn — Có sơ đồ bẫy bấm máy",
+      lecturer: "TS. Nguyễn Minh Tuấn (mẫu)",
+      examFormat: "Đề mở",
+      pages: 18,
+      price: 29000,
+      sellerId: "seller-minhthu",
+      sellerName: "Minh Thư",
+      sellerCohort: "K49 · Tài chính",
+      sellerGrade: "A+ (9,4)",
+      sales: 64,
+      verified: true,
+      verifiedDate: "18/11/2026",
+      verifyNotes: [
+        "Nội dung tự tổng hợp & tự viết ví dụ minh họa, không scan giáo trình",
+        "Đủ 2 trang xem trước khớp mô tả mục lục",
+        "Không sử dụng logo trường hoặc tài liệu lưu hành nội bộ có bản quyền"
+      ],
+      tags: ["Bám sát cấu trúc GK", "Kèm công thức Casio/BA II", "Dạng bài nhận diện nhanh"],
+      description: "Tổng hợp gọn 2 chương trọng tâm giữa kỳ: Giá trị thời gian của tiền (TVM) và NPV/IRR. Chia cột công thức + lỗi hay mất điểm khi ghép lãi lệch kỳ.",
+      previewPage1: `
+        <h4>TRANG 1/18 · BẢN ĐỒ NHẬN DẠNG NHANH CHƯƠNG TVM</h4>
+        <p><strong>Nguyên tắc trước khi bấm máy:</strong> Luôn kiểm tra <em>m</em> (số lần ghép lãi/năm) và <em>k</em> (số kỳ dòng tiền/năm). Nếu m ≠ k phải quy đổi lãi suất theo kỳ dòng tiền trước.</p>
+        <table>
+          <thead><tr><th>Từ khóa trong đề</th><th>Dạng bài</th><th>Công thức cốt lõi</th><th>Bẫy thường gặp</th></tr></thead>
+          <tbody>
+            <tr><td>"Cuối mỗi quý, NH ghép lãi tháng"</td><td>Ghép lãi lệch kỳ</td><td>r<sub>quý</sub> = (1 + APR/12)<sup>3</sup> − 1</td><td>Lấy thẳng APR/4 sẽ sai toàn bài</td></tr>
+            <tr><td>"Bắt đầu từ cuối năm 3 đến năm 7"</td><td>Dòng đều trì hoãn</td><td>n = 7 − 3 + 1 = 5; PV rơi tại t = 2</td><td>Tính nhầm n = 4 hoặc chiết khấu 3 năm</td></tr>
+            <tr><td>"Vừa trả cổ tức hôm nay D₀, tăng g%"</td><td>Tăng trưởng đều</td><td>PV₀ = D₀(1+g) / (r − g)</td><td>Quên nhân (1+g) để ra D₁</td></tr>
+          </tbody>
+        </table>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/18 · BÀI MẪU LỆCH KỲ &amp; CÁCH BẤM CASIO NHANH</h4>
+        <div style="background:#EEF1FC;padding:10px;border-radius:8px;margin-bottom:8px;">
+          <strong>Ví dụ mẫu (đã kiểm tra đáp số):</strong> Gửi 5 triệu vào cuối mỗi quý trong 2 năm. Ngân hàng niêm yết APR = 8%/năm, ghép lãi hàng tháng. Tính FV cuối năm 2.
+        </div>
+        <ol style="margin:6px 0 8px 18px;padding:0;">
+          <li><strong>Bước 1:</strong> Xác định m = 12, k = 4 → số tháng trong 1 quý = 12/4 = 3.</li>
+          <li><strong>Bước 2:</strong> r<sub>quý</sub> = (1 + 0,08/12)<sup>3</sup> − 1 ≈ <strong>2,01336%/quý</strong> (lưu biến A trên Casio).</li>
+          <li><strong>Bước 3:</strong> Tổng số kỳ n = 2 × 4 = 8 quý → FV<sub>8</sub> = 5 × [(1 + A)<sup>8</sup> − 1] / A ≈ <strong>42,95 triệu đồng</strong>.</li>
+        </ol>
+        <p style="font-size:12.5px;color:#475569;"><em>Mẹo kiểm tra trên Casio fx-580VN X:</em> Dùng lệnh tổng <strong>Σ(5 × (1+A)<sup>x</sup>, x=0..7)</strong> để đối chiếu trong 10 giây.</p>
+      `,
+      unlockedSummary: "Đã mở khóa trọn bộ 18 trang: Trang 3–9 (Hoạch định ngân sách vốn NPV, IRR, MIRR, xung đột dự án), Trang 10–14 (Định giá trái phiếu & cổ phiếu), Trang 15–18 (12 bài giải chi tiết + bảng hệ số).",
+      reviews: [
+        { id: "r1", author: "Gia Huy · K50", rating: 5, tags: ["Gọn dễ tra", "Sát đề GV"], comment: "In ra đóng gáy mang vào phòng thi giữa kỳ tra siêu lẹ, phần lệch kỳ cứu mình 2 câu luôn.", date: "22/11/2026" },
+        { id: "r2", author: "Thảo Vy · K50", rating: 5, tags: ["Đúng 2 trang preview"], comment: "Xem trước sao thì tải về đúng vậy, chữ rõ dễ đọc trên điện thoại lẫn bản in.", date: "20/11/2026" }
+      ]
+    },
+    {
+      id: "doc-acc2101-02",
+      code: "ACC2101",
+      subject: "Kế toán tài chính 1",
+      title: "Bộ 85 câu trắc nghiệm định khoản HTK & TSCĐ có giải thích từng dòng",
+      lecturer: "ThS. Lê Hoàng Bảo (mẫu)",
+      examFormat: "Đề đóng – TN",
+      pages: 24,
+      price: 25000,
+      sellerId: "seller-hoangnam",
+      sellerName: "Hoàng Nam",
+      sellerCohort: "K48 · Kế toán",
+      sellerGrade: "A (8,9)",
+      sales: 51,
+      verified: true,
+      verifiedDate: "19/11/2026",
+      verifyNotes: [
+        "Câu hỏi do người bán tự biên soạn theo chuẩn Thông tư 200",
+        "Có giải thích Nợ/Có cho cả 4 đáp án A, B, C, D",
+        "Đạt tiêu chuẩn 2 trang xem trước minh bạch"
+      ],
+      tags: ["Theo Thông tư 200", "Có giải thích chi tiết", "Phân biệt bẫy VAT"],
+      description: "Chuyên trị phần Hàng tồn kho (FIFO, Bình quân gia quyền) và Tài sản cố định hữu hình. Mỗi câu đều giải thích tại sao 3 phương án kia sai.",
+      previewPage1: `
+        <h4>TRANG 1/24 · TÓM TẮT ĐỊNH KHOẢN NHANH HÀNG TỒN KHO (TT200)</h4>
+        <table>
+          <thead><tr><th>Nghiệp vụ phát sinh</th><th>Ghi Nợ</th><th>Ghi Có</th><th>Lưu ý tính giá gốc</th></tr></thead>
+          <tbody>
+            <tr><td>Mua hàng nhập kho (chưa trả tiền, VAT khấu trừ)</td><td>TK 156, TK 133</td><td>TK 331</td><td>Chi phí vận chuyển mua cộng vào TK 156</td></tr>
+            <tr><td>Chiết khấu thương mại được hưởng khi mua</td><td>TK 331 / 112</td><td>TK 156, TK 133</td><td>Giảm trực tiếp giá gốc hàng nhập kho</td></tr>
+            <tr><td>Chiết khấu thanh toán được hưởng</td><td>TK 331</td><td>TK 515</td><td>KHÔNG giảm giá gốc; ghi vào Doanh thu tài chính</td></tr>
+          </tbody>
+        </table>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/24 · CÂU HỎI MẪU &amp; GIẢI THÍCH BẪY</h4>
+        <p><strong>Câu 1:</strong> Doanh nghiệp tính VAT theo phương pháp khấu trừ mua lô hàng giá chưa thuế 200 triệu (VAT 10%), chi phí vận chuyển trả hộ bên bán 5 triệu (được bên bán trừ vào công nợ), chiết khấu thanh toán 2% do trả sớm. Giá gốc lô hàng nhập kho là bao nhiêu?</p>
+        <p>A. 200 tr &nbsp;&nbsp; B. 205 tr &nbsp;&nbsp; C. 196 tr &nbsp;&nbsp; D. 220 tr</p>
+        <div style="background:#D1FAE5;padding:9px;border-radius:8px;font-size:13px;">
+          <strong>Đáp án đúng: A (200 triệu).</strong><br>
+          • VAT khấu trừ (20 tr) tách sang TK 133, không tính vào giá gốc.<br>
+          • Chi phí vận chuyển 5 tr là <em>trả hộ bên bán</em> nên ghi giảm nợ TK 331, không cộng vào TK 156.<br>
+          • Chiết khấu thanh toán 2% hạch toán vào TK 515, không làm giảm giá gốc HTK.
+        </div>
+      `,
+      unlockedSummary: "Đã mở khóa trọn bộ 85 câu trắc nghiệm + đáp án chi tiết 24 trang (HTK, TSCĐ, Công cụ dụng cụ, Dự phòng giảm giá HTK).",
+      reviews: [
+        { id: "r3", author: "Khánh Linh · K50", rating: 5, tags: ["Giải thích kỹ", "Giá sinh viên"], comment: "Đọc phần phân biệt chiết khấu thương mại vs thanh toán là thông não liền.", date: "21/11/2026" },
+        { id: "r4", author: "Quốc Bảo · K50", rating: 4, tags: ["Bám TT200"], comment: "Câu hỏi hay, có mấy câu bẫy VAT rất sát phong cách ra đề trắc nghiệm.", date: "19/11/2026" }
+      ]
+    },
+    {
+      id: "doc-eco1101-03",
+      code: "ECO1101",
+      subject: "Kinh tế vi mô",
+      title: "Tóm tắt 7 chương Vi mô + 60 câu đồ thị Cung Cầu & Co giãn",
+      lecturer: "PGS.TS. Phạm Lan Anh (mẫu)",
+      examFormat: "Đề đóng – TN",
+      pages: 20,
+      price: 19000,
+      sellerId: "seller-minhthu",
+      sellerName: "Minh Thư",
+      sellerCohort: "K49 · Tài chính",
+      sellerGrade: "A (9,0)",
+      sales: 82,
+      verified: true,
+      verifiedDate: "17/11/2026",
+      verifyNotes: [
+        "Hình đồ thị tự vẽ lại sạch sẽ, chú thích rõ trục P và Q",
+        "60 câu trắc nghiệm có phân loại mức Dễ / Trung bình / Khó",
+        "Đáp ứng đúng chuẩn 2 trang xem trước"
+      ],
+      tags: ["Giá mềm 19k", "Full 7 chương", "Chuyên trị đồ thị"],
+      description: "Dành cho sinh viên năm nhất cần ôn nhanh trước thi cuối kỳ: bảng phân biệt dịch chuyển vs trượt dọc, công thức co giãn điểm/khoảng, và độc quyền vs cạnh tranh hoàn toàn.",
+      previewPage1: `
+        <h4>TRANG 1/20 · PHÂN BIỆT DỊCH CHUYỂN ĐƯỜNG CẦU VS TRƯỢT DỌC</h4>
+        <table>
+          <thead><tr><th>Biến động xảy ra</th><th>Tác động trên đồ thị</th><th>Kết quả giá P* &amp; sản lượng Q*</th></tr></thead>
+          <tbody>
+            <tr><td>Giá bản thân hàng hóa X thay đổi</td><td><strong>Trượt dọc</strong> trên đường cầu D</td><td>Không làm dịch đường D</td></tr>
+            <tr><td>Thu nhập tăng (Hàng hóa thông thường)</td><td>Đường D <strong>dịch phải</strong></td><td>P* tăng, Q* tăng</td></tr>
+            <tr><td>Thu nhập tăng (Hàng hóa thứ cấp)</td><td>Đường D <strong>dịch trái</strong></td><td>P* giảm, Q* giảm</td></tr>
+            <tr><td>Giá hàng bổ sung tăng</td><td>Đường D <strong>dịch trái</strong></td><td>P* giảm, Q* giảm</td></tr>
+          </tbody>
+        </table>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/20 · BẢNG ĐỐI CHIẾU 4 CẤU TRÚC THỊ TRƯỜNG</h4>
+        <table>
+          <thead><tr><th>Tiêu chí</th><th>Cạnh tranh hoàn toàn</th><th>Độc quyền hoàn toàn</th></tr></thead>
+          <tbody>
+            <tr><td>Số người bán</td><td>Rất nhiều, sản phẩm đồng nhất</td><td>1 người bán duy nhất, rào cản cao</td></tr>
+            <tr><td>Đường cầu của hãng</td><td>Nằm ngang (P = MR = MC)</td><td>Dốc xuống; P &gt; MR</td></tr>
+            <tr><td>Nguyên tắc tối đa LN</td><td>P = MC (vì P = MR)</td><td>MR = MC, sau đó gióng lên đường D tìm P</td></tr>
+          </tbody>
+        </table>
+      `,
+      unlockedSummary: "Đã mở khóa trọn bộ 20 trang: 7 chương tóm tắt + 60 câu trắc nghiệm tính toán thặng dư tiêu dùng, thuế, giá trần/sàn và tối đa hóa lợi nhuận.",
+      reviews: [
+        { id: "r5", author: "Minh Khang · K51", rating: 5, tags: ["Giá sinh viên", "Dễ hiểu"], comment: "19k mà có cả bảng so sánh 4 thị trường với bài tập tính tổn thất vô ích DWL luôn.", date: "23/11/2026" }
+      ]
+    },
+    {
+      id: "doc-sta2101-04",
+      code: "STA2101",
+      subject: "Thống kê ứng dụng",
+      title: "Cheat sheet Đề mở 8 trang: Chọn đúng kiểm định Z / t / Chi-bình phương",
+      lecturer: "TS. Đặng Quốc Việt (mẫu)",
+      examFormat: "Đề mở",
+      pages: 12,
+      price: 35000,
+      sellerId: "seller-tuankiet",
+      sellerName: "Tuấn Kiệt",
+      sellerCohort: "K48 · Thống kê kinh tế",
+      sellerGrade: "A+ (9,6)",
+      sales: 39,
+      verified: true,
+      verifiedDate: "20/11/2026",
+      verifyNotes: [
+        "Cây quyết định chọn công thức kiểm định giả thuyết rõ ràng",
+        "Có hướng dẫn đọc bảng Z, t, F trong phòng thi",
+        "Không dính tài liệu nội bộ hay đề thi thật chưa công bố"
+      ],
+      tags: ["Đề mở 12 trang", "Cây quyết định kiểm định", "Đọc bảng Z/t/F"],
+      description: "Trị đúng nỗi sợ lớn nhất của môn Thống kê: đọc đề không biết dùng Z hay t, 1 phía hay 2 phía, so sánh 2 trung bình độc lập hay cặp đôi.",
+      previewPage1: `
+        <h4>TRANG 1/12 · SƠ ĐỒ CHỌN KIỂM ĐỊNH TRONG 15 GIÂY</h4>
+        <table>
+          <thead><tr><th>Mục tiêu bài toán</th><th>Điều kiện đã biết</th><th>Thống kê kiểm định dùng</th></tr></thead>
+          <tbody>
+            <tr><td>Kiểm định 1 trung bình μ</td><td>Biết σ tổng thể (hoặc n ≥ 30)</td><td>Z = (x̄ − μ₀) / (σ/√n)</td></tr>
+            <tr><td>Kiểm định 1 trung bình μ</td><td>Chưa biết σ, mẫu nhỏ n &lt; 30</td><td>t = (x̄ − μ₀) / (s/√n), df = n − 1</td></tr>
+            <tr><td>Kiểm định 1 tỷ lệ p</td><td>np₀ ≥ 5 và n(1−p₀) ≥ 5</td><td>Z = (f − p₀) / √[p₀(1−p₀)/n]</td></tr>
+          </tbody>
+        </table>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/12 · CÁCH ĐỌC BÁC BỎ H₀ BẰNG P-VALUE &amp; GIÁ TRỊ TỚI HẠN</h4>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Quy tắc P-value (luôn đúng):</strong> Nếu <strong>p-value ≤ α</strong> ⇒ <strong>Bác bỏ H₀</strong> (có ý nghĩa thống kê).</li>
+          <li><strong>Kiểm định 2 phía (H₁: μ ≠ μ₀):</strong> Bác bỏ khi |Z<sub>qs</sub>| &gt; Z<sub>α/2</sub> (với α = 5% thì Z<sub>0,025</sub> = <strong>1,96</strong>).</li>
+          <li><strong>Kiểm định 1 phía phải (H₁: μ &gt; μ₀):</strong> Bác bỏ khi Z<sub>qs</sub> &gt; Z<sub>α</sub> (với α = 5% thì Z<sub>0,05</sub> = <strong>1,645</strong>).</li>
+        </ul>
+      `,
+      unlockedSummary: "Đã mở khóa 12 trang đầy đủ: Khoảng tin cậy, Kiểm định 1–2 mẫu, ANOVA 1 yếu tố, Hồi quy tương quan đơn & đọc kết quả bảng SPSS.",
+      reviews: [
+        { id: "r6", author: "Ngọc Ánh · K50", rating: 5, tags: ["Gọn dễ tra", "Sát đề GV"], comment: "Bảng phân biệt 1 phía 2 phía với mấy giá trị 1,645 / 1,96 / 2,576 tra cực nhanh.", date: "21/11/2026" }
+      ]
+    },
+    {
+      id: "doc-law1101-05",
+      code: "LAW1101",
+      subject: "Pháp luật đại cương",
+      title: "Khung trả lời Tự luận tình huống Dân sự – Thừa kế – Hợp đồng",
+      lecturer: "ThS. Võ Thị Hạnh (mẫu)",
+      examFormat: "Tự luận",
+      pages: 16,
+      price: 22000,
+      sellerId: "seller-ngocmai",
+      sellerName: "Ngọc Mai",
+      sellerCohort: "K49 · Luật kinh tế",
+      sellerGrade: "A (9,1)",
+      sales: 28,
+      verified: true,
+      verifiedDate: "16/11/2026",
+      verifyNotes: [
+        "Dẫn chiếu đúng số điều Bộ luật Dân sự 2015 hiện hành",
+        "Mẫu tình huống giả định tự soạn, trình bày theo khung 3 bước IRAC",
+        "Đạt 2 trang xem trước đầy đủ"
+      ],
+      tags: ["Khung IRAC", "Chia thừa kế 2 bước", "Dẫn điều luật chuẩn"],
+      description: "Giúp bạn không bị sót ý khi viết tự luận tình huống: luôn đi đủ 3 phần (Cơ sở pháp lý → Phân tích dữ kiện → Kết luận chia phần/hiệu lực).",
+      previewPage1: `
+        <h4>TRANG 1/16 · KHUNG VIẾT TỰ LUẬN TÌNH HUỐNG KHÔNG MẤT ĐIỂM</h4>
+        <p><strong>Công thức 3 dòng cho mọi ý trả lời:</strong></p>
+        <ol style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Chốt kết luận ngắn:</strong> Hợp đồng vô hiệu / A thuộc hàng thừa kế thứ nhất...</li>
+          <li><strong>Viện dẫn điều luật (BLDS 2015):</strong> Theo khoản ... Điều ... Bộ luật Dân sự 2015...</li>
+          <li><strong>Áp dụng vào đề:</strong> Đối chiếu dữ kiện người trong đề để giải thích tại sao.</li>
+        </ol>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/16 · BÀI MẪU CHIA THỪA KẾ CÓ DI CHÚC + HÀNG THỪA KẾ BẮT BUỘC</h4>
+        <div style="background:#FEF3C7;padding:9px;border-radius:8px;font-size:13px;">
+          <strong>Lưu ý Điều 644 BLDS 2015:</strong> Con chưa thành niên, cha, mẹ, vợ, chồng vẫn được hưởng tối thiểu bằng <strong>2/3 một suất thừa kế theo pháp luật</strong> dù bị truất quyền trong di chúc!
+        </div>
+        <p style="margin-top:8px;"><strong>Trình tự 4 bước làm bài:</strong> (1) Xác định tài sản chung vợ chồng → chia đôi → cộng tài sản riêng thành <em>Di sản</em> → (2) Tính 1 suất theo PL → (3) Tính phần theo di chúc → (4) Bù cho người hưởng Điều 644 nếu thiếu.</p>
+      `,
+      unlockedSummary: "Đã mở khóa 16 trang: 8 bài mẫu tình huống chia thừa kế (kèm thế vị), hợp đồng vô hiệu, vi phạm hành chính và bảng điều luật hay hỏi.",
+      reviews: [
+        { id: "r7", author: "Hải Đăng · K51", rating: 4, tags: ["Khung trình bày rõ"], comment: "Thích nhất phần 4 bước chia thừa kế, đọc xong làm bài tập mẫu không bị thiếu bước chia tài sản chung.", date: "19/11/2026" }
+      ]
+    },
+    {
+      id: "doc-fin2202-06",
+      code: "FIN2202",
+      subject: "Thị trường tài chính",
+      title: "Bộ đề ôn Trái phiếu, Cổ phiếu & Công cụ phái sinh (kèm công thức)",
+      lecturer: "TS. Trần Quang Hải (mẫu)",
+      examFormat: "Đề đóng – TN",
+      pages: 22,
+      price: 32000,
+      sellerId: "seller-minhthu",
+      sellerName: "Minh Thư",
+      sellerCohort: "K49 · Tài chính",
+      sellerGrade: "A (8,8)",
+      sales: 31,
+      verified: true,
+      verifiedDate: "21/11/2026",
+      verifyNotes: [
+        "Tổng hợp 50 câu lý thuyết + 25 bài tập tính giá trái phiếu/quyền chọn",
+        "Đáp số được rà soát lại bằng Excel",
+        "Minh bạch 2 trang preview"
+      ],
+      tags: ["Thị trường tiền tệ & vốn", "Định giá Bond/Stock", "Phái sinh cơ bản"],
+      description: "Tổng ôn gọn Thị trường tài chính & các định chế: Tín phiếu kho bạc, định giá trái phiếu coupon, mô hình DDM và payoff Hợp đồng quyền chọn Call/Put.",
+      previewPage1: `
+        <h4>TRANG 1/22 · CÔNG THỨC THỊ TRƯỜNG TIỀN TỆ &amp; TRÁI PHIẾU</h4>
+        <table>
+          <thead><tr><th>Công cụ</th><th>Công thức giá / Lợi suất</th><th>Ghi chú đơn vị</th></tr></thead>
+          <tbody>
+            <tr><td>Tín phiếu kho bạc (T-bill)</td><td>P = F × [1 − d × (t / 360)]</td><td>d là tỷ lệ chiết khấu; cơ sở 360 ngày</td></tr>
+            <tr><td>Lợi suất tương đương trái phiếu</td><td>i<sub>BEY</sub> = [(F − P)/P] × (365/t)</td><td>Luôn lớn hơn tỷ lệ chiết khấu d</td></tr>
+            <tr><td>Giá trái phiếu Coupon</td><td>P<sub>B</sub> = C×PVIFA(y, n) + F/(1+y)<sup>n</sup></td><td>Nếu trả bán niên: C/2, y/2, 2n</td></tr>
+          </tbody>
+        </table>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/22 · PAYOFF HỢP ĐỒNG QUYỀN CHỌN (CALL / PUT) ĐẾN HẠN</h4>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Người mua Call (Long Call):</strong> Payoff = max(S<sub>T</sub> − X, 0); Lợi nhuận = Payoff − Phí c. Điểm hòa vốn: <strong>X + c</strong>.</li>
+          <li><strong>Người mua Put (Long Put):</strong> Payoff = max(X − S<sub>T</sub>, 0); Lợi nhuận = Payoff − Phí p. Điểm hòa vốn: <strong>X − p</strong>.</li>
+          <li><strong>Mẹo nhớ nhanh:</strong> Người mua (Long) lỗ tối đa bằng đúng phí quyền chọn; người bán (Short) lời tối đa bằng phí!</li>
+        </ul>
+      `,
+      unlockedSummary: "Đã mở khóa trọn bộ 22 trang: 75 câu hỏi có lời giải + sơ đồ phân biệt Thị trường sơ cấp/thứ cấp & Ngân hàng trung ương.",
+      reviews: [
+        { id: "r8", author: "Trung Kiên · K49", rating: 5, tags: ["Đúng 2 trang preview", "Đáp số chuẩn"], comment: "Phần T-bill với Call/Put giải rất dễ nhớ.", date: "22/11/2026" }
+      ]
+    },
+    {
+      id: "doc-acc2203-07",
+      code: "ACC2203",
+      subject: "Kế toán quản trị",
+      title: "Sổ tay Đề mở CVP – Điểm hòa vốn & Phân tích biến động chi phí",
+      lecturer: "ThS. Nguyễn Thị Thu Hà (mẫu)",
+      examFormat: "Đề mở",
+      pages: 15,
+      price: 27000,
+      sellerId: "seller-hoangnam",
+      sellerName: "Hoàng Nam",
+      sellerCohort: "K48 · Kế toán",
+      sellerGrade: "A+ (9,2)",
+      sales: 43,
+      verified: true,
+      verifiedDate: "20/11/2026",
+      verifyNotes: [
+        "Có bảng đối chiếu công thức Biến phí/Định phí và Số dư đảm phí",
+        "Kèm 2 bài mẫu Ra quyết định ngắn hạn (Đơn hàng đặc biệt, Tự SX hay Mua ngoài)",
+        "Tự biên soạn 100%"
+      ],
+      tags: ["Phân tích CVP", "Điểm hòa vốn đa SP", "Định giá chuyển giao"],
+      description: "Môn Kế toán quản trị hay cho mang 1–2 tờ A4 hoặc tài liệu tổng hợp. Bộ này gói gọn công thức CVP, Đòn bẩy hoạt động DOL và Biến động giá/lượng.",
+      previewPage1: `
+        <h4>TRANG 1/15 · BỘ CÔNG THỨC PHÂN TÍCH CHI PHÍ – KHỐI LƯỢNG – LỢI NHUẬN (CVP)</h4>
+        <table>
+          <thead><tr><th>Chỉ tiêu</th><th>Công thức</th><th>Ý nghĩa ra quyết định</th></tr></thead>
+          <tbody>
+            <tr><td>Số dư đảm phí (CM)</td><td>CM = Doanh thu − Biến phí = Q(P − V)</td><td>Phần còn lại bù đắp Định phí (F)</td></tr>
+            <tr><td>Sản lượng hòa vốn (Q<sub>hv</sub>)</td><td>Q<sub>hv</sub> = Định phí F / CM đơn vị</td><td>Bán trên mức này bắt đầu có lãi</td></tr>
+            <tr><td>Đòn bẩy hoạt động (DOL)</td><td>DOL = Tổng CM / Lợi nhuận thuần</td><td>Doanh thu tăng 1% → LN tăng DOL%</td></tr>
+          </tbody>
+        </table>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/15 · NGUYÊN TẮC CHỌN THÔNG TIN THÍCH HỢP (RA QUYẾT ĐỊNH NGẮN HẠN)</h4>
+        <p><strong>Chỉ giữ lại chi phí &amp; thu nhập:</strong> (1) Phát sinh ở tương lai VÀ (2) Có sự khác biệt giữa các phương án!</p>
+        <ul style="margin:6px 0 0 18px;padding:0;">
+          <li><strong>Chi phí chìm (Sunk Cost):</strong> Khấu hao máy móc đã mua → <em>LUÔN LOẠI BỎ</em>.</li>
+          <li><strong>Đơn hàng đặc biệt (còn công suất nhàn rỗi):</strong> Giá bán tối thiểu chỉ cần lớn hơn <strong>Biến phí tăng thêm</strong>.</li>
+          <li><strong>Hết công suất:</strong> Giá bán tối thiểu = Biến phí đơn vị + <strong>Số dư đảm phí bị mất (chi phí cơ hội)</strong>.</li>
+        </ul>
+      `,
+      unlockedSummary: "Đã mở khóa 15 trang: Phân tích hòa vốn đa sản phẩm, Lập dự toán ngân sách, và 6 công thức biến động NVL/Nhân công/SXC.",
+      reviews: [
+        { id: "r9", author: "Phương Thảo · K50", rating: 5, tags: ["Gọn dễ tra"], comment: "Nhờ phần 'hết công suất cộng thêm chi phí cơ hội' mà mình né được bẫy câu tự luận.", date: "21/11/2026" }
+      ]
+    },
+    {
+      id: "doc-mkt2101-08",
+      code: "MKT2101",
+      subject: "Marketing căn bản",
+      title: "Mindmap 4P – STP & 70 câu tình huống chọn chiến lược định vị",
+      lecturer: "ThS. Bùi Gia Hưng (mẫu)",
+      examFormat: "Đề đóng – TN",
+      pages: 19,
+      price: 20000,
+      sellerId: "seller-ngocmai",
+      sellerName: "Ngọc Mai",
+      sellerCohort: "K49 · Luật kinh tế",
+      sellerGrade: "A (8,7)",
+      sales: 24,
+      verified: true,
+      verifiedDate: "15/11/2026",
+      verifyNotes: [
+        "Tổng hợp từ ví dụ thực tế các thương hiệu Việt Nam",
+        "Phân biệt rõ Chiến lược kéo vs đẩy, Hớt váng vs Thâm nhập",
+        "Đủ 2 trang xem trước"
+      ],
+      tags: ["STP & 4P", "Định giá hớt váng/thâm nhập", "70 câu tình huống"],
+      description: "Phù hợp sinh viên ôn nhanh môn nền tảng Marketing căn bản: phân biệt nhanh các cấp độ sản phẩm, chu kỳ sống PLC và chiến lược định giá.",
+      previewPage1: `
+        <h4>TRANG 1/19 · BẢNG NHẬN DIỆN NHANH CHIẾN LƯỢC ĐỊNH GIÁ SẢN PHẨM MỚI</h4>
+        <table>
+          <thead><tr><th>Chiến lược</th><th>Mức giá ban đầu</th><th>Điều kiện áp dụng chuẩn</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hớt váng sữa (Skimming)</strong></td><td>Định giá CAO lúc đầu, hạ dần sau</td><td>SP độc đáo/công nghệ mới, ít cạnh tranh, khách ít nhạy giá</td></tr>
+            <tr><td><strong>Thâm nhập (Penetration)</strong></td><td>Định giá THẤP lúc đầu</td><td>Thị trường nhạy cảm giá, cần chiếm thị phần nhanh, lợi thế quy mô</td></tr>
+          </tbody>
+        </table>
+      `,
+      previewPage2: `
+        <h4>TRANG 2/19 · CÂU TÌNH HUỐNG MẪU CHƯƠNG KÊNH PHÂN PHỐI &amp; XÚC TIẾN</h4>
+        <p><strong>Câu 1:</strong> Một hãng đồ uống mới tung sản phẩm ra mắt bằng cách tài trợ TVC và tặng voucher để người tiêu dùng chủ động ra siêu thị hỏi mua hàng. Đây là chiến lược gì?</p>
+        <p style="background:#D1FAE5;padding:8px;border-radius:8px;font-size:13px;"><strong>Đáp án: Chiến lược KÉO (Pull Strategy)</strong> — hướng hoạt động xúc tiến trực tiếp tới <em>người tiêu dùng cuối cùng</em> để tạo lực hút từ thị trường qua kênh trung gian.</p>
+      `,
+      unlockedSummary: "Đã mở khóa trọn bộ 19 trang: 70 câu tình huống STP, Hành vi người tiêu dùng, 4P và đáp án giải thích.",
+      reviews: [
+        { id: "r10", author: "Tấn Phát · K51", rating: 4, tags: ["Giá sinh viên"], comment: "Đọc lướt trước thi 2 tiếng rất ổn.", date: "18/11/2026" }
+      ]
+    }
+  ],
+  purchasedIds: [],
+  transactions: [
+    { id: "CCD-2026-8812", docId: "doc-fin2101-01", docTitle: "Sổ tay Đề mở TVM & Hoạch định vốn", buyer: "Gia Huy · K50", gross: 29000, fee: 5800, net: 23200, time: "22/11/2026 20:14" },
+    { id: "CCD-2026-8795", docId: "doc-eco1101-03", docTitle: "Tóm tắt 7 chương Vi mô + 60 câu đồ thị", buyer: "Minh Khang · K51", gross: 19000, fee: 3800, net: 15200, time: "22/11/2026 15:40" },
+    { id: "CCD-2026-8761", docId: "doc-fin2202-06", docTitle: "Bộ đề ôn Trái phiếu, Cổ phiếu & Phái sinh", buyer: "Trung Kiên · K49", gross: 32000, fee: 6400, net: 25600, time: "21/11/2026 09:22" }
+  ],
+  sellerBaseStats: {
+    // Doanh thu tích lũy trước đó của tài khoản Minh Thư (để hiển thị số liệu lịch sử hợp lý trên trang Người bán)
+    historicalGross: 3824000
+  }
+};
+
+  </script>
+  <script>
+(function () {
+  const STORAGE_KEY = "cho_cay_de_state_v1";
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.docs)) return parsed;
+      }
+    } catch (e) {
+      // ignore storage errors
+    }
+    return deepClone(window.CHO_CAY_DE_INITIAL);
+  }
+
+  let state = loadState();
+  let ui = {
+    view: "market", // market | purchases | seller
+    search: "",
+    codeFilter: "ALL",
+    formatFilter: "ALL",
+    lecturerFilter: "ALL",
+    sortBy: "popular",
+    activeDocId: null,
+    previewTab: "p1", // p1 | p2 | locked
+    checkoutDocId: null,
+    checkoutDoneOrder: null,
+    checkoutRating: 5,
+    checkoutTags: ["Gọn dễ tra"],
+    detailRating: 5,
+    detailTags: [],
+    reportDocId: null,
+    withdrawnAmount: 0,
+    pubImg1: null,
+    pubImg2: null,
+    pubFileName: ""
+  };
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      if (e && (e.name === "QuotaExceededError" || e.code === 22)) {
+        showToast("Ảnh hơi nặng nên chỉ lưu trong phiên xem hiện tại (localStorage đầy).");
+      }
+    }
+  }
+
+  function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Không đọc được file ảnh"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("File không phải ảnh hợp lệ"));
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function fmtVND(n) {
+    return Number(n || 0).toLocaleString("vi-VN") + "đ";
+  }
+
+  function avgRating(doc) {
+    if (!doc.reviews || doc.reviews.length === 0) return 5.0;
+    const sum = doc.reviews.reduce((acc, r) => acc + r.rating, 0);
+    return Math.round((sum / doc.reviews.length) * 10) / 10;
+  }
+
+  function renderStars(score) {
+    const full = Math.round(score);
+    let s = "";
+    for (let i = 1; i <= 5; i++) s += i <= full ? "★" : "☆";
+    return s;
+  }
+
+  function formatBadgeClass(fmt) {
+    if (fmt === "Đề mở") return "badge-format-open";
+    if (fmt.indexOf("Đề đóng") !== -1) return "badge-format-mcq";
+    return "badge-format-essay";
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.add("hidden"), 3000);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // =========================================================================
+  // FILTER & SORT
+  // =========================================================================
+  function getFilteredDocs() {
+    const q = ui.search.trim().toLowerCase();
+    let list = state.docs.filter((d) => {
+      if (ui.codeFilter !== "ALL" && d.code !== ui.codeFilter) return false;
+      if (ui.formatFilter !== "ALL" && d.examFormat !== ui.formatFilter) return false;
+      if (ui.lecturerFilter !== "ALL" && d.lecturer !== ui.lecturerFilter) return false;
+      if (q) {
+        const hay = `${d.code} ${d.subject} ${d.title} ${d.lecturer} ${d.sellerName} ${d.tags.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (ui.sortBy === "popular") return b.sales - a.sales;
+      if (ui.sortBy === "rating") return avgRating(b) - avgRating(a);
+      if (ui.sortBy === "price-asc") return a.price - b.price;
+      if (ui.sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || b.verifiedDate.localeCompare(a.verifiedDate);
+      return 0;
+    });
+    return list;
+  }
+
+  // =========================================================================
+  // RENDER NAVIGATION COUNTS
+  // =========================================================================
+  function updateNav() {
+    document.querySelectorAll("[data-view-btn]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-view-btn") === ui.view);
+    });
+    const pCount = document.getElementById("purchases-count");
+    if (pCount) pCount.textContent = String(state.purchasedIds.length);
+  }
+
+  // =========================================================================
+  // VIEW 1: MARKETPLACE
+  // =========================================================================
+  function renderMarketView() {
+    const codes = ["ALL", ...Array.from(new Set(state.docs.map((d) => d.code)))];
+    const formats = ["ALL", "Đề mở", "Đề đóng – TN", "Tự luận"];
+    const lecturers = ["ALL", ...Array.from(new Set(state.docs.map((d) => d.lecturer)))];
+    const filtered = getFilteredDocs();
+
+    const totalDocs = state.docs.length;
+    const totalSales = state.docs.reduce((s, d) => s + d.sales, 0);
+
+    const cardsHtml = filtered.length === 0
+      ? `<div class="panel-card" style="text-align:center;padding:34px 16px;grid-column:1/-1;">
+          <strong>Chưa tìm thấy tài liệu khớp bộ lọc.</strong><br>
+          <span style="color:var(--text-muted);font-size:13px;">Thử xóa từ khóa tìm kiếm hoặc chọn "Tất cả" môn học.</span><br>
+          <button class="btn btn-outline" style="margin-top:12px;" data-action="reset-filters">Xóa bộ lọc</button>
+        </div>`
+      : filtered.map((d) => {
+          const isBought = state.purchasedIds.includes(d.id);
+          const rating = avgRating(d);
+          const sellerEarn = Math.round(d.price * 0.8);
+          return `
+          <article class="doc-card">
+            <div class="doc-thumb" data-action="open-doc" data-id="${d.id}">
+              ${d.previewImg1
+                ? `<div class="mini-sheet has-img" aria-hidden="true">
+                     <img src="${d.previewImg1}" alt="Trang 1" />
+                     <span class="mini-page-tag">${d.pages} TRANG</span>
+                   </div>`
+                : `<div class="mini-sheet" aria-hidden="true">
+                     <div class="mini-line accent"></div>
+                     <div class="mini-line"></div>
+                     <div class="mini-line amber"></div>
+                     <div class="mini-line"></div>
+                     <div class="mini-line" style="width:85%"></div>
+                     <div class="mini-line" style="width:65%"></div>
+                     <div style="margin-top:auto;font-size:8px;font-weight:800;color:var(--indigo);">${d.pages} TRANG</div>
+                   </div>`}
+              <div class="thumb-meta">
+                <div class="badge-row">
+                  <span class="badge badge-code mono">${escapeHtml(d.code)}</span>
+                  <span class="badge ${formatBadgeClass(d.examFormat)}">${escapeHtml(d.examFormat)}</span>
+                  ${d.verified
+                    ? `<span class="badge badge-verified">✓ Đã kiểm duyệt</span>`
+                    : `<span class="badge badge-pending">⏳ Chờ kiểm duyệt</span>`}
+                </div>
+                <div style="font-size:12px;font-weight:700;color:var(--indigo-dark);">${escapeHtml(d.subject)}</div>
+                <div style="margin-top:4px;">
+                  <span class="badge badge-preview">👁 2 trang xem trước miễn phí</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-body">
+              <h3 class="doc-title" data-action="open-doc" data-id="${d.id}">${escapeHtml(d.title)}</h3>
+              <div class="doc-meta-line">
+                <span>👨‍🏫 ${escapeHtml(d.lecturer)}</span>
+              </div>
+
+              <div class="seller-row">
+                <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                  <span class="seller-avatar">${escapeHtml(d.sellerName.slice(0, 2).toUpperCase())}</span>
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(d.sellerName)} · ${escapeHtml(d.sellerCohort)}</div>
+                    <div style="color:var(--emerald);font-weight:700;font-size:11px;">Điểm môn: ${escapeHtml(d.sellerGrade)}</div>
+                  </div>
+                </div>
+                <div class="rating-row" style="flex-shrink:0;">
+                  <span class="stars">${renderStars(rating)}</span>
+                  <strong>${rating.toFixed(1)}</strong>
+                  <span style="color:var(--text-light);">(${d.reviews.length})</span>
+                </div>
+              </div>
+
+              <div style="font-size:12px;color:var(--text-muted);">
+                Đã bán <strong>${d.sales}</strong> lượt · ${escapeHtml(d.tags.slice(0, 2).join(" · "))}
+              </div>
+
+              <div class="doc-footer">
+                <div class="price-block">
+                  <div class="price">${fmtVND(d.price)}</div>
+                  <div class="split-note">Tác giả nhận ${fmtVND(sellerEarn)} (80%)</div>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-outline" data-action="open-doc" data-id="${d.id}">Xem trước</button>
+                  ${isBought
+                    ? `<button class="btn btn-emerald" data-action="open-doc" data-id="${d.id}">✓ Đã mở</button>`
+                    : `<button class="btn btn-primary" data-action="buy-doc" data-id="${d.id}">Đặt mua</button>`}
+                </div>
+              </div>
+            </div>
+          </article>`;
+        }).join("");
+
+    return `
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-eyebrow">CONCEPT C · MARKETPLACE C2C CÓ KIỂM DUYỆT SƠ BỘ</div>
+            <h1>Chợ tài liệu sinh viên tự soạn — Xem trước 2 trang, chấm sao minh bạch</h1>
+            <p>Khác với mô hình tự biên soạn tập trung, <strong>Chợ Cày Đề</strong> kết nối sinh viên đạt điểm A/A+ khóa trên với người học theo từng môn &amp; giảng viên. Nền tảng kiểm duyệt bản quyền sơ bộ và bảo vệ giao dịch.</p>
+          </div>
+          <div class="hero-split-card">
+            <div style="font-size:12px;font-weight:800;color:#FDE68A;">CƠ CHẾ PHÍ SÀN MINH BẠCH</div>
+            <div class="split-bar">
+              <div class="seller" style="width:80%;"></div>
+              <div class="platform" style="width:20%;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+              <span style="color:#6EE7B7;">80% Người bán nhận</span>
+              <span style="color:#FDE68A;">20% Phí nền tảng</span>
+            </div>
+            <div style="font-size:11px;color:#E0E7FF;margin-top:4px;">Hạn chế giao dịch trôi nổi qua tin nhắn, đảm bảo xem đúng tài liệu trước khi trả phí.</div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">📚 <strong>${totalDocs}</strong> tài liệu đã kiểm duyệt</div>
+          <div class="stat-pill">👁 <strong>2 trang</strong> xem trước thật mọi tài liệu</div>
+          <div class="stat-pill">⭐ <strong>${totalSales}</strong> lượt mua minh họa</div>
+          <div class="stat-pill" style="border-style:dashed;">ⓘ Dữ liệu &amp; tên giảng viên là mẫu minh họa</div>
+        </div>
+      </section>
+
+      <section class="filter-panel">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input id="search-input" type="text" value="${escapeHtml(ui.search)}" placeholder="Tìm theo tên môn, mã học phần (FIN2101), tên tài liệu hoặc giảng viên..." />
+          </div>
+          <select id="lecturer-select" class="select-ctrl" aria-label="Lọc theo giảng viên">
+            ${lecturers.map((l) => `<option value="${escapeHtml(l)}" ${ui.lecturerFilter === l ? "selected" : ""}>${l === "ALL" ? "👨‍🏫 Tất cả giảng viên (mẫu)" : l}</option>`).join("")}
+          </select>
+          <select id="sort-select" class="select-ctrl" aria-label="Sắp xếp">
+            <option value="popular" ${ui.sortBy === "popular" ? "selected" : ""}>🔥 Bán chạy nhất</option>
+            <option value="rating" ${ui.sortBy === "rating" ? "selected" : ""}>⭐ Đánh giá sao cao</option>
+            <option value="price-asc" ${ui.sortBy === "price-asc" ? "selected" : ""}>💰 Giá thấp → cao</option>
+            <option value="newest" ${ui.sortBy === "newest" ? "selected" : ""}>🆕 Mới đăng</option>
+          </select>
+        </div>
+
+        <div class="chips-row">
+          <span class="chip-label">Môn học:</span>
+          ${codes.map((c) => `<button class="chip ${ui.codeFilter === c ? "active" : ""}" data-code-chip="${escapeHtml(c)}">${c === "ALL" ? "Tất cả môn" : escapeHtml(c)}</button>`).join("")}
+        </div>
+        <div class="chips-row" style="margin-top:8px;">
+          <span class="chip-label">Hình thức thi:</span>
+          ${formats.map((f) => `<button class="chip format ${ui.formatFilter === f ? "active" : ""}" data-format-chip="${escapeHtml(f)}">${f === "ALL" ? "Mọi hình thức" : escapeHtml(f)}</button>`).join("")}
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <div style="font-weight:700;color:var(--indigo-dark);">Hiển thị ${filtered.length}/${state.docs.length} tài liệu phù hợp</div>
+        <button class="btn btn-amber" data-action="go-seller">+ Bạn đạt điểm A? Đăng bán tài liệu (nhận 80%)</button>
+      </div>
+
+      <section class="doc-grid">
+        ${cardsHtml}
+      </section>
+    `;
+  }
+
+  // =========================================================================
+  // VIEW 2: MY PURCHASES
+  // =========================================================================
+  function renderPurchasesView() {
+    const boughtDocs = state.docs.filter((d) => state.purchasedIds.includes(d.id));
+    if (boughtDocs.length === 0) {
+      return `
+        <div class="panel-card" style="text-align:center;padding:42px 20px;">
+          <div style="font-size:36px;margin-bottom:8px;">📂</div>
+          <h2 style="margin:0 0 8px 0;color:var(--indigo-dark);">Tủ tài liệu của bạn đang trống</h2>
+          <p style="color:var(--text-muted);max-width:460px;margin:0 auto 16px;">Hãy quay lại Chợ tài liệu, chọn xem trước 2 trang một tài liệu bất kỳ rồi bấm <strong>Đặt mua (Mô phỏng)</strong> để mở khóa và chấm sao nhé!</p>
+          <button class="btn btn-primary" data-action="go-market">Khám phá Chợ tài liệu</button>
+        </div>`;
+    }
+
+    return `
+      <div class="panel-card">
+        <div class="panel-title">
+          <span>📂 Tủ tài liệu đã mua (${boughtDocs.length} bộ)</span>
+          <button class="btn btn-outline" data-action="go-market">← Mua thêm tài liệu</button>
+        </div>
+        <div class="doc-grid">
+          ${boughtDocs.map((d) => `
+            <article class="doc-card">
+              <div class="doc-body">
+                <div class="badge-row">
+                  <span class="badge badge-code mono">${escapeHtml(d.code)}</span>
+                  <span class="badge badge-verified">✓ Đã mở khóa ${d.pages} trang</span>
+                </div>
+                <h3 class="doc-title" data-action="open-doc" data-id="${d.id}">${escapeHtml(d.title)}</h3>
+                <div style="font-size:12.5px;color:var(--text-muted);">Tác giả: <strong>${escapeHtml(d.sellerName)}</strong> · ${escapeHtml(d.lecturer)}</div>
+                <div style="background:var(--emerald-soft);color:#065F46;padding:8px 10px;border-radius:10px;font-size:12.5px;">
+                  ${escapeHtml(d.unlockedSummary)}
+                </div>
+                <div class="doc-footer">
+                  <span class="stars">${renderStars(avgRating(d))} <strong>${avgRating(d).toFixed(1)}</strong></span>
+                  <button class="btn btn-primary" data-action="open-doc" data-id="${d.id}">Mở đọc &amp; Chấm sao</button>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // VIEW 3: SELLER DASHBOARD
+  // =========================================================================
+  function renderSellerView() {
+    const myDocs = state.docs.filter((d) => d.sellerId === "seller-minhthu");
+    const myDocIds = new Set(myDocs.map((d) => d.id));
+    const myTx = state.transactions.filter((t) => myDocIds.has(t.docId));
+
+    // Tính tổng doanh thu từ các giao dịch mới + doanh thu cơ sở
+    const liveAddedGross = state.transactions
+      .filter((t) => t.isLivePurchase && myDocIds.has(t.docId))
+      .reduce((s, t) => s + t.gross, 0);
+
+    const totalGross = state.sellerBaseStats.historicalGross + liveAddedGross;
+    const totalFee = Math.round(totalGross * 0.20);
+    const totalNet = totalGross - totalFee;
+    const availableWithdraw = Math.max(0, totalNet - ui.withdrawnAmount);
+    const totalMySales = myDocs.reduce((s, d) => s + d.sales, 0);
+    const allMyReviews = myDocs.flatMap((d) => d.reviews);
+    const myAvgStar = allMyReviews.length
+      ? (allMyReviews.reduce((s, r) => s + r.rating, 0) / allMyReviews.length).toFixed(1)
+      : "5.0";
+
+    const simPrice = Number(document.getElementById("sim-price")?.value || 29000);
+    const simQty = Number(document.getElementById("sim-qty")?.value || 50);
+    const simGross = simPrice * simQty;
+    const simFee = Math.round(simGross * 0.20);
+    const simNet = simGross - simFee;
+
+    return `
+      <div class="panel-card" style="background:linear-gradient(135deg,#EEF1FC 0%,#FAF8F4 100%);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="seller-avatar" style="width:46px;height:46px;font-size:16px;">${escapeHtml(state.currentUser.initials)}</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;color:var(--indigo-dark);">Kênh Người Bán · ${escapeHtml(state.currentUser.name)} (${escapeHtml(state.currentUser.cohort)})</div>
+              <div style="font-size:12.5px;color:var(--text-muted);">Chuyên ngành ${escapeHtml(state.currentUser.major)} · Tài khoản đã xác minh bảng điểm A/A+</div>
+            </div>
+          </div>
+          <button class="btn btn-emerald" data-action="withdraw-sim">💸 Rút tiền thực nhận (${fmtVND(availableWithdraw)})</button>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">TỔNG DOANH THU GỘP (100%)</div>
+          <div class="kpi-val">${fmtVND(totalGross)}</div>
+          <div style="font-size:12px;color:var(--text-muted);">Từ ${totalMySales} lượt sinh viên đặt mua</div>
+        </div>
+        <div class="kpi-card" style="border-color:var(--amber-border);background:var(--amber-soft);">
+          <div class="kpi-label" style="color:#92400E;">PHÍ NỀN TẢNG CHỢ CÀY ĐỀ (20%)</div>
+          <div class="kpi-val" style="color:#B45309;">−${fmtVND(totalFee)}</div>
+          <div style="font-size:12px;color:#92400E;">Chi phí vận hành, kiểm duyệt &amp; QR</div>
+        </div>
+        <div class="kpi-card" style="border-color:var(--emerald-border);background:#ECFDF5;">
+          <div class="kpi-label" style="color:#065F46;">THU NHẬP NGƯỜI BÁN NHẬN (80%)</div>
+          <div class="kpi-val" style="color:#047857;">${fmtVND(totalNet)}</div>
+          <div style="font-size:12px;color:#065F46;">Khả dụng rút: <strong>${fmtVND(availableWithdraw)}</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ĐIỂM SAO TRUNG BÌNH</div>
+          <div class="kpi-val">${myAvgStar} / 5,0 ★</div>
+          <div style="font-size:12px;color:var(--text-muted);">Dựa trên ${allMyReviews.length} đánh giá thật</div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 class="panel-title">📄 Tài liệu bạn đang đăng bán (${myDocs.length})</h3>
+          <div class="table-scroll">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Tài liệu</th>
+                  <th>Giá bán</th>
+                  <th>Đã bán</th>
+                  <th>Thực nhận (80%)</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${myDocs.map((d) => {
+                  const gross = d.price * d.sales;
+                  const net = Math.round(gross * 0.8);
+                  return `
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:var(--indigo-dark);max-width:230px;white-space:normal;">${escapeHtml(d.code)} · ${escapeHtml(d.title)}</div>
+                    </td>
+                    <td>${fmtVND(d.price)}</td>
+                    <td><strong>${d.sales}</strong></td>
+                    <td style="color:var(--emerald);font-weight:700;">${fmtVND(net)}</td>
+                    <td>
+                      ${d.verified
+                        ? `<span class="badge badge-verified">✓ Đang bán</span>`
+                        : `<span class="badge badge-pending">⏳ Chờ duyệt</span>
+                           <button class="btn btn-primary" style="padding:4px 8px;font-size:11px;margin-top:4px;" data-action="approve-doc" data-id="${d.id}">Mô phỏng Nhóm duyệt</button>`}
+                    </td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="panel-title">🧮 Công cụ ước tính thu nhập (80% / 20%)</h3>
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Kéo thanh trượt để thuyết trình mô hình doanh thu cho người bán khóa trên:</div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Giá mỗi tài liệu: <strong id="sim-price-lbl">${fmtVND(simPrice)}</strong></label>
+            <input id="sim-price" type="range" min="15000" max="50000" step="1000" value="${simPrice}" />
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Số lượt mua dự kiến / mùa thi: <strong id="sim-qty-lbl">${simQty} lượt</strong></label>
+            <input id="sim-qty" type="range" min="10" max="300" step="5" value="${simQty}" />
+          </div>
+          <div class="split-box" id="sim-result-box">
+            <div class="split-row"><span>Doanh thu gộp (100%)</span><strong id="sim-gross">${fmtVND(simGross)}</strong></div>
+            <div class="split-row" style="color:#B45309;"><span>Phí nền tảng (20%)</span><strong id="sim-fee">−${fmtVND(simFee)}</strong></div>
+            <div class="split-row total" style="color:var(--emerald);"><span>Người bán thực nhận (80%)</span><span id="sim-net">${fmtVND(simNet)}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 class="panel-title">➕ Đăng bán tài liệu mới (Tự tính chia 80/20)</h3>
+          <form id="publish-form">
+            <div class="form-grid">
+              <div class="field">
+                <label>Mã học phần</label>
+                <input name="code" required placeholder="VD: FIN2101" value="FIN3102" />
+              </div>
+              <div class="field">
+                <label>Tên môn học</label>
+                <input name="subject" required placeholder="VD: Quản trị rủi ro" value="Định giá tài sản" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label>Tiêu đề tài liệu</label>
+                <input name="title" required placeholder="VD: Sổ tay công thức & bài mẫu..." value="Tóm tắt 5 chương Định giá & Bẫy bài tập lớn" />
+              </div>
+              <div class="field">
+                <label>Hình thức thi</label>
+                <select name="examFormat">
+                  <option value="Đề mở">Đề mở</option>
+                  <option value="Đề đóng – TN">Đề đóng – TN</option>
+                  <option value="Tự luận">Tự luận</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Giá bán đề xuất (VNĐ)</label>
+                <input id="pub-price" name="price" type="number" min="10000" max="100000" step="1000" required value="25000" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <div class="split-box" style="margin:2px 0;padding:10px 12px;">
+                  <div style="font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                    <span>Bạn nhận (80%): <strong id="pub-net" style="color:var(--emerald);">20.000đ</strong></span>
+                    <span>Phí sàn (20%): <strong id="pub-fee" style="color:#B45309;">5.000đ</strong></span>
+                  </div>
+                </div>
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label>Tệp tài liệu đầy đủ (PDF / DOCX — mô phỏng đính kèm)</label>
+                <div class="upload-slot">
+                  <label class="upload-file-label">
+                    <span>📎 Chọn file PDF / DOCX</span>
+                    <input id="pub-file-input" type="file" accept=".pdf,.doc,.docx,application/pdf" style="display:none;" />
+                  </label>
+                  <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Tùy chọn khi demo nhanh</span>
+                  <div id="pub-file-info">
+                    ${ui.pubFileName ? `<div class="file-pill"><span>📄 ${escapeHtml(ui.pubFileName)}</span><button type="button" class="upload-remove-btn" style="margin:0;padding:2px 7px;" data-action="remove-pub-file">×</button></div>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Trang xem trước 1 (Ảnh và/hoặc Chữ)</label>
+                <div class="upload-slot">
+                  <label class="upload-file-label">
+                    <span>🖼 Tải ảnh Trang 1</span>
+                    <input id="pub-img1-input" type="file" accept="image/*" style="display:none;" />
+                  </label>
+                  <div id="pub-img1-preview">
+                    ${ui.pubImg1 ? `<div class="upload-preview-wrap"><img class="upload-thumb" src="${ui.pubImg1}" alt="Xem trước ảnh trang 1" /><div><button type="button" class="upload-remove-btn" data-action="remove-pub-img1">× Xóa ảnh</button></div></div>` : ""}
+                  </div>
+                </div>
+                <label style="font-weight:600;color:var(--text-muted);font-size:11.5px;">Mô tả / Ghi chú chữ Trang 1 (tùy chọn nếu đã tải ảnh)</label>
+                <textarea name="p1" spellcheck="false">Tóm tắt công thức trọng tâm và bảng phân biệt các mô hình chiết khấu dòng tiền (FCFF vs FCFE).</textarea>
+              </div>
+              <div class="field">
+                <label>Trang xem trước 2 (Ảnh và/hoặc Chữ)</label>
+                <div class="upload-slot">
+                  <label class="upload-file-label">
+                    <span>🖼 Tải ảnh Trang 2</span>
+                    <input id="pub-img2-input" type="file" accept="image/*" style="display:none;" />
+                  </label>
+                  <div id="pub-img2-preview">
+                    ${ui.pubImg2 ? `<div class="upload-preview-wrap"><img class="upload-thumb" src="${ui.pubImg2}" alt="Xem trước ảnh trang 2" /><div><button type="button" class="upload-remove-btn" data-action="remove-pub-img2">× Xóa ảnh</button></div></div>` : ""}
+                  </div>
+                </div>
+                <label style="font-weight:600;color:var(--text-muted);font-size:11.5px;">Mô tả / Ghi chú chữ Trang 2 (tùy chọn nếu đã tải ảnh)</label>
+                <textarea name="p2" spellcheck="false">Bài mẫu có đáp số kiểm tra bằng Excel + checklist tránh nhầm WACC và chi phí vốn chủ sở hữu.</textarea>
+              </div>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;margin:10px 0 12px;cursor:pointer;">
+              <input type="checkbox" name="copyright" required checked style="margin-top:3px;" />
+              <span>Tôi cam kết tài liệu do chính tôi tự biên soạn từ ghi chép học tập, không sao chép giáo trình hay đề thi lưu hành nội bộ có bản quyền.</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Đăng lên Chợ (Gửi kiểm duyệt sơ bộ)</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="panel-title">🧾 Sổ giao dịch gần đây (Cập nhật trực tiếp)</h3>
+          <div class="table-scroll">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Tài liệu &amp; Người mua</th>
+                  <th>Giá</th>
+                  <th>Phí 20%</th>
+                  <th>Nhận 80%</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${myTx.map((tx) => `
+                  <tr>
+                    <td class="mono" style="font-size:11.5px;">${escapeHtml(tx.id)}</td>
+                    <td>
+                      <div style="font-weight:700;max-width:170px;white-space:normal;">${escapeHtml(tx.docTitle)}</div>
+                      <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(tx.buyer)} · ${escapeHtml(tx.time)}</div>
+                    </td>
+                    <td>${fmtVND(tx.gross)}</td>
+                    <td style="color:#B45309;">−${fmtVND(tx.fee)}</td>
+                    <td style="color:var(--emerald);font-weight:700;">+${fmtVND(tx.net)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // MODAL 1: DOCUMENT DETAIL + 2-PAGE PREVIEW + REVIEWS
+  // =========================================================================
+  function renderDocModal() {
+    const backdrop = document.getElementById("doc-modal");
+    if (!ui.activeDocId) {
+      backdrop.classList.add("hidden");
+      return;
+    }
+    const d = state.docs.find((x) => x.id === ui.activeDocId);
+    if (!d) {
+      backdrop.classList.add("hidden");
+      return;
+    }
+    backdrop.classList.remove("hidden");
+
+    const isBought = state.purchasedIds.includes(d.id);
+    const fee20 = Math.round(d.price * 0.2);
+    const net80 = d.price - fee20;
+    const rating = avgRating(d);
+
+    let paperHtml = "";
+    if (ui.previewTab === "p1") {
+      const img1Html = d.previewImg1
+        ? `<div class="preview-img-wrap"><img class="preview-img" src="${d.previewImg1}" alt="Ảnh xem trước trang 1" /><div class="watermark-overlay">XEM TRƯỚC · CHỢ CÀY ĐỀ</div></div>`
+        : "";
+      paperHtml = `<div class="preview-sheet"><span class="watermark">XEM TRƯỚC TRANG 1 · CHỢ CÀY ĐỀ</span>${img1Html}${d.previewPage1}</div>`;
+    } else if (ui.previewTab === "p2") {
+      const img2Html = d.previewImg2
+        ? `<div class="preview-img-wrap"><img class="preview-img" src="${d.previewImg2}" alt="Ảnh xem trước trang 2" /><div class="watermark-overlay">XEM TRƯỚC · CHỢ CÀY ĐỀ</div></div>`
+        : "";
+      paperHtml = `<div class="preview-sheet"><span class="watermark">XEM TRƯỚC TRANG 2 · CHỢ CÀY ĐỀ</span>${img2Html}${d.previewPage2}</div>`;
+    } else {
+      if (isBought) {
+        paperHtml = `
+          <div class="preview-sheet" style="border-color:var(--emerald);">
+            <span class="watermark" style="color:var(--emerald);border-color:var(--emerald);">ĐÃ MỞ KHÓA TOÀN BỘ ${d.pages} TRANG</span>
+            <h4>TOÀN BỘ NỘI DUNG TÀI LIỆU (TRANG 3 – ${d.pages})</h4>
+            <p style="background:var(--emerald-soft);color:#065F46;padding:12px;border-radius:10px;font-weight:600;">${escapeHtml(d.unlockedSummary)}</p>
+            <p style="font-size:13px;color:var(--text-muted);">Trong phiên bản thật, người mua bấm nút để tải PDF có watermark tên &amp; MSSV hoặc đọc trực tuyến toàn bộ ${d.pages} trang.</p>
+          </div>`;
+      } else {
+        paperHtml = `
+          <div class="preview-sheet locked-wrap">
+            <div class="locked-blur">
+              <h4>TRANG 3 – ${d.pages} · NỘI DUNG CHUYÊN SÂU &amp; ĐÁP ÁN CHI TIẾT</h4>
+              <p>Phần tóm tắt công thức nâng cao, 15 câu trắc nghiệm phân loại mức 8–10 điểm và bảng kiểm tra lỗi thường gặp đã được đóng gói trong bộ tài liệu đầy đủ...</p>
+              <table><tr><th>Dạng bài</th><th>Tần suất ra thi</th><th>Ghi chú giải nhanh</th></tr><tr><td>Dạng nâng cao</td><td>35%</td><td>Áp dụng quy đổi kép...</td></tr></table>
+            </div>
+            <div class="locked-overlay">
+              <div style="font-size:28px;margin-bottom:6px;">🔒</div>
+              <strong style="font-size:15px;color:var(--indigo-dark);">Trang 3 đến Trang ${d.pages} được mở khóa ngay sau khi thanh toán</strong>
+              <p style="font-size:13px;color:var(--text-muted);max-width:380px;margin:6px 0 12px;">Bạn đã xem miễn phí 2 trang đầu. Chỉ ${fmtVND(d.price)} để mở toàn bộ tài liệu (${fmtVND(net80)} gửi thẳng tác giả ${escapeHtml(d.sellerName)}).</p>
+              <button class="btn btn-primary" data-action="buy-doc" data-id="${d.id}">Mở khóa ngay (${fmtVND(d.price)})</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    const starDist = [5, 4, 3, 2, 1].map((s) => {
+      const cnt = d.reviews.filter((r) => r.rating === s).length;
+      const pct = d.reviews.length ? Math.round((cnt / d.reviews.length) * 100) : 0;
+      return `
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:3px;">
+          <span style="width:28px;">${s}★</span>
+          <div style="flex:1;height:7px;background:#E2E8F0;border-radius:99px;overflow:hidden;">
+            <div style="width:${pct}%;height:100%;background:var(--amber-bright);"></div>
+          </div>
+          <span style="width:22px;text-align:right;color:var(--text-muted);">${cnt}</span>
+        </div>`;
+    }).join("");
+
+    const tagOptions = ["Sát đề GV", "Gọn dễ tra", "Đúng 2 trang preview", "Giá sinh viên"];
+
+    document.getElementById("doc-modal-body").innerHTML = `
+      <div class="badge-row" style="margin-bottom:8px;">
+        <span class="badge badge-code mono">${escapeHtml(d.code)}</span>
+        <span class="badge ${formatBadgeClass(d.examFormat)}">${escapeHtml(d.examFormat)}</span>
+        <span class="badge badge-verified">✓ Đã kiểm duyệt (${escapeHtml(d.verifiedDate)})</span>
+        <span class="badge badge-preview">${d.pages} trang</span>
+      </div>
+      <h2 style="margin:0 0 6px 0;font-size:19px;color:var(--indigo-dark);">${escapeHtml(d.title)}</h2>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+        Môn: <strong>${escapeHtml(d.subject)}</strong> · 👨‍🏫 ${escapeHtml(d.lecturer)} · Tác giả: <strong>${escapeHtml(d.sellerName)} (${escapeHtml(d.sellerCohort)}, đạt ${escapeHtml(d.sellerGrade)})</strong>
+      </div>
+      <p style="margin:0 0 12px 0;font-size:13.5px;">${escapeHtml(d.description)}</p>
+
+      <div class="preview-tabs">
+        <button class="preview-tab ${ui.previewTab === "p1" ? "active" : ""}" data-preview-tab="p1">📄 Trang 1 (Xem trước)</button>
+        <button class="preview-tab ${ui.previewTab === "p2" ? "active" : ""}" data-preview-tab="p2">📄 Trang 2 (Xem trước)</button>
+        <button class="preview-tab ${ui.previewTab === "locked" ? "active" : ""}" data-preview-tab="locked">${isBought ? `🔓 Trang 3–${d.pages} (Đã mở)` : `🔒 Trang 3–${d.pages} (Cần mua)`}</button>
+      </div>
+
+      ${paperHtml}
+
+      <div class="two-col" style="margin-top:14px;">
+        <div class="split-box" style="margin:0;">
+          <div style="font-size:12.5px;font-weight:800;color:var(--indigo-dark);margin-bottom:6px;">🛡 KIỂM DUYỆT SƠ BỘ &amp; BẢN QUYỀN</div>
+          <ul style="margin:0 0 8px 18px;padding:0;font-size:12.5px;color:#065F46;">
+            ${d.verifyNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
+          </ul>
+          <button class="btn btn-outline" style="font-size:12px;padding:6px 10px;" data-action="open-report" data-id="${d.id}">🚩 Báo cáo sai sót / vi phạm bản quyền</button>
+        </div>
+
+        <div class="split-box" style="margin:0;border-color:var(--indigo);">
+          <div style="font-size:12.5px;font-weight:800;color:var(--indigo-dark);">💳 MINH BẠCH CHIA DOANH THU GIAO DỊCH</div>
+          <div class="split-row"><span>Người bán nhận (80%)</span><strong style="color:var(--emerald);">${fmtVND(net80)}</strong></div>
+          <div class="split-row"><span>Phí nền tảng Chợ Cày Đề (20%)</span><strong style="color:#B45309;">${fmtVND(fee20)}</strong></div>
+          <div class="split-row total"><span>Giá thanh toán</span><span style="color:var(--indigo-dark);">${fmtVND(d.price)}</span></div>
+          ${isBought
+            ? `<button class="btn btn-emerald" style="width:100%;margin-top:6px;" data-preview-tab="locked">✓ Bạn đã mua tài liệu này — Đọc ngay</button>`
+            : `<button class="btn btn-primary" style="width:100%;margin-top:6px;" data-action="buy-doc" data-id="${d.id}">Đặt mua mô phỏng (${fmtVND(d.price)})</button>`}
+        </div>
+      </div>
+
+      <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px;">
+        <h3 style="margin:0 0 10px 0;font-size:15.5px;color:var(--indigo-dark);">⭐ Đánh giá từ người mua (${d.reviews.length} lượt · TB ${rating.toFixed(1)}/5)</h3>
+        <div class="two-col" style="margin-bottom:12px;">
+          <div style="background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border);">
+            ${starDist}
+          </div>
+          <form id="detail-review-form" style="background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border);">
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Chấm sao nhanh tài liệu này:</div>
+            <div class="star-picker" style="margin-bottom:6px;">
+              ${[1, 2, 3, 4, 5].map((s) => `<button type="button" class="star-btn ${s <= ui.detailRating ? "on" : ""}" data-detail-star="${s}">★</button>`).join("")}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;">
+              ${tagOptions.map((tg) => `<button type="button" class="chip ${ui.detailTags.includes(tg) ? "active" : ""}" style="font-size:11px;padding:3px 8px;" data-detail-tag="${escapeHtml(tg)}">${escapeHtml(tg)}</button>`).join("")}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <input name="comment" placeholder="Nhập nhận xét của bạn..." style="flex:1;padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
+              <button type="submit" class="btn btn-amber" style="padding:7px 12px;">Gửi sao</button>
+            </div>
+          </form>
+        </div>
+
+        ${d.reviews.map((r) => `
+          <div class="review-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>${escapeHtml(r.author)}</strong>
+              <span class="stars">${renderStars(r.rating)} <span style="color:var(--text-light);font-size:11.5px;">· ${escapeHtml(r.date)}</span></span>
+            </div>
+            ${r.tags && r.tags.length ? `<div style="margin:4px 0;">${r.tags.map((t) => `<span class="badge badge-code" style="margin-right:4px;">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+            <div style="font-size:13px;color:var(--text);margin-top:3px;">${escapeHtml(r.comment)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // MODAL 2: SIMULATED CHECKOUT (20% PLATFORM FEE / 80% SELLER)
+  // =========================================================================
+  function renderCheckoutModal() {
+    const backdrop = document.getElementById("checkout-modal");
+    if (!ui.checkoutDocId) {
+      backdrop.classList.add("hidden");
+      return;
+    }
+    const d = state.docs.find((x) => x.id === ui.checkoutDocId);
+    if (!d) {
+      backdrop.classList.add("hidden");
+      return;
+    }
+    backdrop.classList.remove("hidden");
+
+    const fee20 = Math.round(d.price * 0.2);
+    const net80 = d.price - fee20;
+
+    if (ui.checkoutDoneOrder) {
+      const tagOptions = ["Sát đề GV", "Gọn dễ tra", "Đúng 2 trang preview", "Giá sinh viên"];
+      document.getElementById("checkout-modal-body").innerHTML = `
+        <div style="text-align:center;padding:8px 0 12px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald);font-size:26px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;">✓</div>
+          <h3 style="margin:0 0 4px 0;color:var(--indigo-dark);">Thanh toán mô phỏng thành công!</h3>
+          <div style="font-size:12.5px;color:var(--text-muted);">Mã đơn <span class="mono">${escapeHtml(ui.checkoutDoneOrder.id)}</span> · Đã mở khóa vào Tủ tài liệu &amp; cộng doanh thu vào Kênh Người Bán!</div>
+        </div>
+
+        <div class="split-box">
+          <div style="font-size:12px;font-weight:800;color:var(--indigo-dark);margin-bottom:4px;">PHÂN BỔ GIAO DỊCH VỪA GHI NHẬN</div>
+          <div class="split-row"><span>Người bán <strong>${escapeHtml(d.sellerName)}</strong> nhận (80%)</span><strong style="color:var(--emerald);">+${fmtVND(net80)}</strong></div>
+          <div class="split-row"><span>Phí nền tảng Chợ Cày Đề (20%)</span><strong style="color:#B45309;">+${fmtVND(fee20)}</strong></div>
+        </div>
+
+        <form id="checkout-rate-form" style="background:var(--indigo-soft);border:1px solid #C7D2FE;border-radius:14px;padding:12px;margin-top:10px;">
+          <div style="font-weight:800;color:var(--indigo-dark);font-size:13.5px;margin-bottom:6px;">⭐ Bước cuối demo lớp: Chấm sao cho tài liệu này!</div>
+          <div class="star-picker" style="margin-bottom:8px;">
+            ${[1, 2, 3, 4, 5].map((s) => `<button type="button" class="star-btn ${s <= ui.checkoutRating ? "on" : ""}" data-checkout-star="${s}">★</button>`).join("")}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            ${tagOptions.map((tg) => `<button type="button" class="chip ${ui.checkoutTags.includes(tg) ? "active" : ""}" style="font-size:11.5px;" data-checkout-tag="${escapeHtml(tg)}">${escapeHtml(tg)}</button>`).join("")}
+          </div>
+          <input name="comment" value="Tài liệu gọn, xem trước 2 trang chuẩn, tra nhanh!" style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:10px;font-size:13px;margin-bottom:10px;" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-amber" style="flex:1;">Gửi đánh giá sao &amp; Mở tài liệu</button>
+            <button type="button" class="btn btn-outline" data-action="close-checkout">Đóng</button>
+          </div>
+        </form>
+      `;
+      return;
+    }
+
+    const orderCode = "CCD-2026-" + String(1000 + state.transactions.length * 17);
+    document.getElementById("checkout-modal-body").innerHTML = `
+      <div style="background:var(--amber-soft);border:1px solid var(--amber-border);color:#92400E;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:12px;">
+        ⚠ Đây là giao diện thanh toán mô phỏng cho Prototype Concept C — KHÔNG trừ tiền thật.
+      </div>
+      <div style="font-weight:800;color:var(--indigo-dark);font-size:15px;margin-bottom:4px;">${escapeHtml(d.code)} · ${escapeHtml(d.title)}</div>
+      <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Người bán: <strong>${escapeHtml(d.sellerName)}</strong> · Mã đơn: <span class="mono">${orderCode}</span></div>
+
+      <div class="split-box">
+        <div style="font-size:12px;font-weight:800;color:var(--indigo-dark);margin-bottom:6px;">CƠ CẤU PHÂN CHIA DOANH THU TỪ ĐƠN HÀNG NÀY</div>
+        <div class="split-bar" style="height:12px;background:#E2E8F0;">
+          <div class="seller" style="width:80%;background:var(--indigo);"></div>
+          <div class="platform" style="width:20%;background:var(--amber-bright);"></div>
+        </div>
+        <div class="split-row"><span>👨‍🎓 Người bán nhận (80%)</span><strong style="color:var(--indigo);">${fmtVND(net80)}</strong></div>
+        <div class="split-row"><span>🏛 Phí nền tảng Chợ Cày Đề (20%)</span><strong style="color:#B45309;">${fmtVND(fee20)}</strong></div>
+        <div class="split-row total"><span>Tổng thanh toán</span><span style="color:var(--indigo-dark);">${fmtVND(d.price)}</span></div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+        <svg viewBox="0 0 80 80" width="76" height="76" style="flex-shrink:0;border:1px solid var(--border);border-radius:8px;padding:4px;background:#fff;">
+          <rect x="6" y="6" width="22" height="22" fill="none" stroke="#1E2563" stroke-width="4"/>
+          <rect x="12" y="12" width="10" height="10" fill="#1E2563"/>
+          <rect x="52" y="6" width="22" height="22" fill="none" stroke="#1E2563" stroke-width="4"/>
+          <rect x="58" y="12" width="10" height="10" fill="#1E2563"/>
+          <rect x="6" y="52" width="22" height="22" fill="none" stroke="#1E2563" stroke-width="4"/>
+          <rect x="12" y="58" width="10" height="10" fill="#1E2563"/>
+          <rect x="34" y="34" width="12" height="12" fill="#D97706"/>
+          <rect x="52" y="38" width="8" height="8" fill="#1E2563"/>
+          <rect x="64" y="52" width="10" height="10" fill="#1E2563"/>
+          <rect x="36" y="56" width="10" height="16" fill="#1E2563"/>
+          <rect x="34" y="10" width="10" height="12" fill="#1E2563"/>
+        </svg>
+        <div style="font-size:12.5px;">
+          <strong>VietQR · Chợ Cày Đề Escrow (Mô phỏng)</strong><br>
+          Nội dung CK: <span class="mono">${orderCode}</span><br>
+          <span style="color:var(--text-muted);">Hệ thống giữ hộ và chia tự động 80% / 20% sau khi xác nhận.</span>
+        </div>
+      </div>
+
+      <form id="confirm-pay-form">
+        <div class="field" style="margin-bottom:10px;">
+          <label>Tên người mua (hiển thị trong lịch sử &amp; đánh giá)</label>
+          <input id="buyer-name-input" required value="Bạn học lớp TDTK" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;font-size:14.5px;">✓ Xác nhận thanh toán mô phỏng (${fmtVND(d.price)})</button>
+      </form>
+    `;
+  }
+
+  // =========================================================================
+  // MODAL 3: REPORT COPYRIGHT / ERROR
+  // =========================================================================
+  function renderReportModal() {
+    const backdrop = document.getElementById("report-modal");
+    if (!ui.reportDocId) {
+      backdrop.classList.add("hidden");
+      return;
+    }
+    backdrop.classList.remove("hidden");
+  }
+
+  // =========================================================================
+  // MAIN RENDER
+  // =========================================================================
+  function render() {
+    updateNav();
+    const main = document.getElementById("app-main");
+    if (ui.view === "market") main.innerHTML = renderMarketView();
+    else if (ui.view === "purchases") main.innerHTML = renderPurchasesView();
+    else main.innerHTML = renderSellerView();
+
+    renderDocModal();
+    renderCheckoutModal();
+    renderReportModal();
+    bindDynamicInputs();
+  }
+
+  function bindDynamicInputs() {
+    const searchInput = document.getElementById("search-input");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        ui.search = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const next = document.getElementById("search-input");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+    }
+    const lecSelect = document.getElementById("lecturer-select");
+    if (lecSelect) {
+      lecSelect.addEventListener("change", (e) => {
+        ui.lecturerFilter = e.target.value;
+        render();
+      });
+    }
+    const sortSelect = document.getElementById("sort-select");
+    if (sortSelect) {
+      sortSelect.addEventListener("change", (e) => {
+        ui.sortBy = e.target.value;
+        render();
+      });
+    }
+
+    // Seller revenue simulator live update (no full re-render to keep slider smooth)
+    const simPrice = document.getElementById("sim-price");
+    const simQty = document.getElementById("sim-qty");
+    if (simPrice && simQty) {
+      const updateSim = () => {
+        const p = Number(simPrice.value);
+        const q = Number(simQty.value);
+        const g = p * q;
+        const f = Math.round(g * 0.2);
+        const n = g - f;
+        document.getElementById("sim-price-lbl").textContent = fmtVND(p);
+        document.getElementById("sim-qty-lbl").textContent = q + " lượt";
+        document.getElementById("sim-gross").textContent = fmtVND(g);
+        document.getElementById("sim-fee").textContent = "−" + fmtVND(f);
+        document.getElementById("sim-net").textContent = fmtVND(n);
+      };
+      simPrice.addEventListener("input", updateSim);
+      simQty.addEventListener("input", updateSim);
+    }
+
+    // Publish form live 80/20 preview + file/image uploads
+    const pubPrice = document.getElementById("pub-price");
+    if (pubPrice) {
+      pubPrice.addEventListener("input", () => {
+        const p = Math.max(0, Number(pubPrice.value || 0));
+        const fee = Math.round(p * 0.2);
+        const net = p - fee;
+        document.getElementById("pub-net").textContent = fmtVND(net);
+        document.getElementById("pub-fee").textContent = fmtVND(fee);
+      });
+    }
+
+    const pubFileInput = document.getElementById("pub-file-input");
+    if (pubFileInput) {
+      pubFileInput.addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const kb = Math.max(1, Math.round(f.size / 1024));
+        ui.pubFileName = `${f.name} (${kb} KB)`;
+        const box = document.getElementById("pub-file-info");
+        if (box) {
+          box.innerHTML = `<div class="file-pill"><span>📄 ${escapeHtml(ui.pubFileName)}</span><button type="button" class="upload-remove-btn" style="margin:0;padding:2px 7px;" data-action="remove-pub-file">×</button></div>`;
+        }
+      });
+    }
+
+    const bindImgUpload = (inputId, previewId, uiKey, removeAction) => {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.addEventListener("change", async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const dataUrl = await compressImageFile(f);
+          ui[uiKey] = dataUrl;
+          const box = document.getElementById(previewId);
+          if (box) {
+            box.innerHTML = `<div class="upload-preview-wrap"><img class="upload-thumb" src="${dataUrl}" alt="Xem trước ảnh" /><div><button type="button" class="upload-remove-btn" data-action="${removeAction}">× Xóa ảnh</button></div></div>`;
+          }
+          showToast("Đã tải & nén ảnh xem trước!");
+        } catch (err) {
+          showToast(err.message || "Không thể đọc ảnh đã chọn.");
+        }
+      });
+    };
+    bindImgUpload("pub-img1-input", "pub-img1-preview", "pubImg1", "remove-pub-img1");
+    bindImgUpload("pub-img2-input", "pub-img2-preview", "pubImg2", "remove-pub-img2");
+  }
+
+  // =========================================================================
+  // GLOBAL EVENT DELEGATION
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const viewBtn = e.target.closest("[data-view-btn]");
+    if (viewBtn) {
+      ui.view = viewBtn.getAttribute("data-view-btn");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+      return;
+    }
+
+    const codeChip = e.target.closest("[data-code-chip]");
+    if (codeChip) {
+      ui.codeFilter = codeChip.getAttribute("data-code-chip");
+      render();
+      return;
+    }
+
+    const fmtChip = e.target.closest("[data-format-chip]");
+    if (fmtChip) {
+      ui.formatFilter = fmtChip.getAttribute("data-format-chip");
+      render();
+      return;
+    }
+
+    const pTab = e.target.closest("[data-preview-tab]");
+    if (pTab) {
+      ui.previewTab = pTab.getAttribute("data-preview-tab");
+      renderDocModal();
+      return;
+    }
+
+    const dStar = e.target.closest("[data-detail-star]");
+    if (dStar) {
+      ui.detailRating = Number(dStar.getAttribute("data-detail-star"));
+      renderDocModal();
+      return;
+    }
+
+    const dTag = e.target.closest("[data-detail-tag]");
+    if (dTag) {
+      const tg = dTag.getAttribute("data-detail-tag");
+      ui.detailTags = ui.detailTags.includes(tg)
+        ? ui.detailTags.filter((x) => x !== tg)
+        : [...ui.detailTags, tg];
+      renderDocModal();
+      return;
+    }
+
+    const cStar = e.target.closest("[data-checkout-star]");
+    if (cStar) {
+      ui.checkoutRating = Number(cStar.getAttribute("data-checkout-star"));
+      renderCheckoutModal();
+      return;
+    }
+
+    const cTag = e.target.closest("[data-checkout-tag]");
+    if (cTag) {
+      const tg = cTag.getAttribute("data-checkout-tag");
+      ui.checkoutTags = ui.checkoutTags.includes(tg)
+        ? ui.checkoutTags.filter((x) => x !== tg)
+        : [...ui.checkoutTags, tg];
+      renderCheckoutModal();
+      return;
+    }
+
+    const actEl = e.target.closest("[data-action]");
+    if (!actEl) return;
+    const action = actEl.getAttribute("data-action");
+    const id = actEl.getAttribute("data-id");
+
+    if (action === "go-market") {
+      ui.view = "market";
+      render();
+    } else if (action === "go-seller") {
+      ui.view = "seller";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    } else if (action === "reset-filters") {
+      ui.search = "";
+      ui.codeFilter = "ALL";
+      ui.formatFilter = "ALL";
+      ui.lecturerFilter = "ALL";
+      render();
+    } else if (action === "open-doc") {
+      ui.activeDocId = id;
+      ui.previewTab = "p1";
+      renderDocModal();
+    } else if (action === "close-doc") {
+      ui.activeDocId = null;
+      renderDocModal();
+    } else if (action === "buy-doc") {
+      ui.activeDocId = null;
+      ui.checkoutDocId = id;
+      ui.checkoutDoneOrder = null;
+      ui.checkoutRating = 5;
+      render();
+    } else if (action === "close-checkout") {
+      ui.checkoutDocId = null;
+      ui.checkoutDoneOrder = null;
+      render();
+    } else if (action === "open-report") {
+      ui.reportDocId = id;
+      renderReportModal();
+    } else if (action === "close-report") {
+      ui.reportDocId = null;
+      renderReportModal();
+    } else if (action === "reset-demo") {
+      localStorage.removeItem(STORAGE_KEY);
+      state = deepClone(window.CHO_CAY_DE_INITIAL);
+      ui.withdrawnAmount = 0;
+      ui.pubImg1 = null;
+      ui.pubImg2 = null;
+      ui.pubFileName = "";
+      render();
+      showToast("Đã khôi phục toàn bộ dữ liệu demo ban đầu!");
+    } else if (action === "remove-pub-img1") {
+      ui.pubImg1 = null;
+      const box = document.getElementById("pub-img1-preview");
+      const inp = document.getElementById("pub-img1-input");
+      if (box) box.innerHTML = "";
+      if (inp) inp.value = "";
+    } else if (action === "remove-pub-img2") {
+      ui.pubImg2 = null;
+      const box = document.getElementById("pub-img2-preview");
+      const inp = document.getElementById("pub-img2-input");
+      if (box) box.innerHTML = "";
+      if (inp) inp.value = "";
+    } else if (action === "remove-pub-file") {
+      ui.pubFileName = "";
+      const box = document.getElementById("pub-file-info");
+      const inp = document.getElementById("pub-file-input");
+      if (box) box.innerHTML = "";
+      if (inp) inp.value = "";
+    } else if (action === "approve-doc") {
+      const doc = state.docs.find((x) => x.id === id);
+      if (doc) {
+        doc.verified = true;
+        doc.verifiedDate = "27/11/2026";
+        saveState();
+        render();
+        showToast("Đã duyệt sơ bộ! Tài liệu đã hiển thị badge Đã kiểm duyệt trên Chợ.");
+      }
+    } else if (action === "withdraw-sim") {
+      const myDocs = state.docs.filter((d) => d.sellerId === "seller-minhthu");
+      const myDocIds = new Set(myDocs.map((d) => d.id));
+      const liveAddedGross = state.transactions
+        .filter((t) => t.isLivePurchase && myDocIds.has(t.docId))
+        .reduce((s, t) => s + t.gross, 0);
+      const net = Math.round((state.sellerBaseStats.historicalGross + liveAddedGross) * 0.8);
+      const avail = Math.max(0, net - ui.withdrawnAmount);
+      if (avail <= 0) {
+        showToast("Bạn đã rút hết số dư khả dụng trong phiên demo này.");
+      } else {
+        ui.withdrawnAmount += avail;
+        render();
+        showToast("Mô phỏng chuyển khoản " + fmtVND(avail) + " về tài khoản người bán thành công!");
+      }
+    }
+  });
+
+  document.addEventListener("submit", (e) => {
+    if (e.target.id === "confirm-pay-form") {
+      e.preventDefault();
+      const d = state.docs.find((x) => x.id === ui.checkoutDocId);
+      if (!d) return;
+      const buyer = document.getElementById("buyer-name-input").value.trim() || "Bạn học lớp TDTK";
+      const fee = Math.round(d.price * 0.2);
+      const net = d.price - fee;
+      const order = {
+        id: "CCD-2026-" + String(9000 + state.transactions.length),
+        docId: d.id,
+        docTitle: d.title,
+        buyer,
+        gross: d.price,
+        fee,
+        net,
+        time: "Vừa xong",
+        isLivePurchase: true
+      };
+      d.sales += 1;
+      if (!state.purchasedIds.includes(d.id)) state.purchasedIds.push(d.id);
+      state.transactions.unshift(order);
+      saveState();
+      ui.checkoutDoneOrder = order;
+      render();
+      showToast("Đã mở khóa tài liệu & cộng +" + fmtVND(net) + " cho người bán!");
+    } else if (e.target.id === "checkout-rate-form") {
+      e.preventDefault();
+      const d = state.docs.find((x) => x.id === ui.checkoutDocId);
+      if (!d) return;
+      const comment = e.target.comment.value.trim() || "Tài liệu rất hữu ích!";
+      d.reviews.unshift({
+        id: "rev-" + Date.now(),
+        author: ui.checkoutDoneOrder?.buyer || "Bạn học lớp TDTK",
+        rating: ui.checkoutRating,
+        tags: [...ui.checkoutTags],
+        comment,
+        date: "Hôm nay"
+      });
+      saveState();
+      const openId = d.id;
+      ui.checkoutDocId = null;
+      ui.checkoutDoneOrder = null;
+      ui.activeDocId = openId;
+      ui.previewTab = "locked";
+      render();
+      showToast("Cảm ơn bạn đã chấm " + ui.checkoutRating + "★! Điểm sao đã cập nhật.");
+    } else if (e.target.id === "detail-review-form") {
+      e.preventDefault();
+      const d = state.docs.find((x) => x.id === ui.activeDocId);
+      if (!d) return;
+      const comment = e.target.comment.value.trim() || "Tài liệu rõ ràng, đúng mô tả.";
+      d.reviews.unshift({
+        id: "rev-" + Date.now(),
+        author: "Sinh viên lớp TDTK",
+        rating: ui.detailRating,
+        tags: [...ui.detailTags],
+        comment,
+        date: "Hôm nay"
+      });
+      ui.detailTags = [];
+      saveState();
+      render();
+      showToast("Đã đăng đánh giá " + ui.detailRating + "★ lên Chợ!");
+    } else if (e.target.id === "publish-form") {
+      e.preventDefault();
+      const f = e.target;
+      const p1Text = f.p1.value.trim();
+      const p2Text = f.p2.value.trim();
+      if (!ui.pubImg1 && !p1Text) {
+        showToast("Trang xem trước 1 cần có ít nhất 1 ảnh hoặc mô tả chữ!");
+        return;
+      }
+      if (!ui.pubImg2 && !p2Text) {
+        showToast("Trang xem trước 2 cần có ít nhất 1 ảnh hoặc mô tả chữ!");
+        return;
+      }
+      const price = Math.max(10000, Number(f.price.value || 25000));
+      const p1Html = `<h4>TRANG 1/14 · XEM TRƯỚC MẪU</h4>${p1Text ? `<p>${escapeHtml(p1Text)}</p>` : ""}`;
+      const p2Html = `<h4>TRANG 2/14 · XEM TRƯỚC MẪU</h4>${p2Text ? `<p>${escapeHtml(p2Text)}</p>` : ""}`;
+      const descExtra = ui.pubFileName ? ` (Kèm file: ${ui.pubFileName})` : "";
+      const newDoc = {
+        id: "doc-new-" + Date.now(),
+        code: f.code.value.trim().toUpperCase(),
+        subject: f.subject.value.trim(),
+        title: f.title.value.trim(),
+        lecturer: "Giảng viên giả lập (mẫu mới)",
+        examFormat: f.examFormat.value,
+        pages: 14,
+        price,
+        sellerId: "seller-minhthu",
+        sellerName: state.currentUser.name,
+        sellerCohort: state.currentUser.cohort + " · Tài chính",
+        sellerGrade: "A (9,0)",
+        sales: 0,
+        verified: false,
+        verifiedDate: "Chờ duyệt",
+        verifyNotes: [
+          "Người bán đã tích cam kết tự biên soạn bản quyền",
+          (ui.pubImg1 || ui.pubImg2) ? "Có ảnh chụp trang xem trước kèm watermark bảo vệ" : "Đủ 2 trang xem trước minh họa",
+          "Đang chờ nhóm kiểm duyệt đối chiếu nhanh"
+        ],
+        tags: ["Mới đăng", (ui.pubImg1 || ui.pubImg2) ? "Có ảnh xem trước" : "Tự biên soạn"],
+        description: "Tài liệu mới đăng từ Kênh Người Bán trên prototype Chợ Cày Đề." + descExtra,
+        previewImg1: ui.pubImg1,
+        previewImg2: ui.pubImg2,
+        sourceFileName: ui.pubFileName,
+        previewPage1: p1Html,
+        previewPage2: p2Html,
+        unlockedSummary: "Đã mở khóa trọn bộ 14 trang tài liệu vừa đăng bán" + descExtra + ".",
+        reviews: [],
+        isNew: true
+      };
+      state.docs.unshift(newDoc);
+      ui.pubImg1 = null;
+      ui.pubImg2 = null;
+      ui.pubFileName = "";
+      saveState();
+      render();
+      showToast("Đã đăng tài liệu mới! Bấm 'Mô phỏng Nhóm duyệt' để đưa lên Chợ.");
+    } else if (e.target.id === "report-form") {
+      e.preventDefault();
+      ui.reportDocId = null;
+      renderReportModal();
+      showToast("Đã ghi nhận báo cáo kiểm duyệt (Mô phỏng). Nhóm sẽ rà soát trong 24h.");
+    }
+  });
+
+  // Đóng modal khi bấm ra ngoài backdrop
+  document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+    bd.addEventListener("click", (e) => {
+      if (e.target !== bd) return;
+      if (bd.id === "doc-modal") ui.activeDocId = null;
+      if (bd.id === "checkout-modal") { ui.checkoutDocId = null; ui.checkoutDoneOrder = null; }
+      if (bd.id === "report-modal") ui.reportDocId = null;
+      render();
+    });
+  });
+
+  // Hỗ trợ mở nhanh tab/modal qua URL hash (phục vụ demo hoặc kiểm thử)
+  let scrollToPublishForm = false;
+  function applyHashRoute() {
+    const h = window.location.hash || "";
+    if (h.includes("view=seller-form")) {
+      ui.view = "seller";
+      scrollToPublishForm = true;
+    } else if (h.includes("view=seller")) {
+      ui.view = "seller";
+    } else if (h.includes("view=purchases")) {
+      ui.view = "purchases";
+    }
+    const prevMatch = h.match(/preview=([^&]+)/);
+    if (prevMatch) {
+      ui.activeDocId = prevMatch[1];
+      ui.previewTab = "p1";
+    }
+    const chkMatch = h.match(/checkout=([^&]+)/);
+    if (chkMatch) {
+      ui.checkoutDocId = chkMatch[1];
+    }
+  }
+
+  applyHashRoute();
+  render();
+  if (scrollToPublishForm) {
+    document.getElementById("publish-form")?.scrollIntoView({ block: "start" });
+  }
+})();
+
+  </script>
+</body>
+</html>
