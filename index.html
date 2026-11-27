@@ -460,6 +460,7 @@ a {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   box-shadow: var(--shadow-sm);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
@@ -880,6 +881,7 @@ a {
   border-radius: 14px;
   padding: 14px;
   margin: 12px 0;
+  min-width: 0;
 }
 
 .split-row {
@@ -912,17 +914,12 @@ a {
   }
 }
 
-@media (max-width: 520px) {
-  .kpi-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .kpi-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 14px 16px;
+  min-width: 0;
   box-shadow: var(--shadow-sm);
 }
 
@@ -945,6 +942,7 @@ a {
   border-radius: 16px;
   padding: 16px;
   margin-bottom: 16px;
+  min-width: 0;
   box-shadow: var(--shadow-sm);
 }
 
@@ -962,26 +960,38 @@ a {
 
 .two-col {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 16px;
+}
+
+.two-col > * {
+  min-width: 0;
 }
 
 @media (max-width: 860px) {
   .two-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
+}
+
+.form-grid > * {
+  min-width: 0;
 }
 
 @media (max-width: 600px) {
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.field {
+  min-width: 0;
 }
 
 .field label {
@@ -1001,9 +1011,99 @@ a {
   background: #fff;
 }
 
+.field input[type="range"] {
+  accent-color: var(--indigo);
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
 .field textarea {
   min-height: 76px;
   resize: vertical;
+}
+
+.seller-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.seller-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.desktop-only {
+  display: block;
+}
+
+.mobile-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.m-item-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.m-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.m-item-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--indigo-dark);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.m-item-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.m-item-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.m-metric-cell {
+  min-width: 0;
+}
+
+.m-metric-cell span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.m-metric-cell strong {
+  font-size: 12.5px;
+  color: var(--text);
 }
 
 /* ===== STAR PICKER & REVIEWS ===== */
@@ -1040,6 +1140,12 @@ a {
 }
 
 @media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: flex;
+  }
   .topbar-inner {
     padding: 9px 12px;
     gap: 8px;
@@ -1050,12 +1156,8 @@ a {
   .brand-sub {
     font-size: 10.5px;
   }
-  .btn-qr {
-    font-size: 12px;
-    padding: 6px 10px;
-  }
   .container {
-    padding: 12px 12px 90px;
+    padding: 12px 12px 96px;
   }
   .hero {
     padding: 16px 14px;
@@ -1085,8 +1187,65 @@ a {
     max-width: 100%;
     min-width: 0;
   }
+  .chips-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .chips-row .chip,
+  .chips-row .chip-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .results-bar .btn-amber {
+    width: 100%;
+  }
+  .seller-row {
+    flex-wrap: wrap;
+  }
   .doc-footer {
     flex-wrap: wrap;
+  }
+  .doc-footer .btn {
+    min-height: 40px;
+  }
+  .kpi-grid {
+    gap: 10px;
+  }
+  .kpi-card {
+    padding: 12px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  .kpi-val {
+    font-size: 17px;
+  }
+  .panel-card {
+    padding: 14px 12px;
+  }
+  .panel-title {
+    font-size: 15px;
+  }
+  .seller-withdraw-btn {
+    width: 100%;
+    min-height: 42px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 15px;
+  }
+  .upload-hint {
+    display: block;
+    margin: 6px 0 0 0 !important;
+  }
+  .btn-submit-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 14.5px;
   }
   .nav-tabs {
     display: none;
@@ -1114,13 +1273,73 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    padding: 4px 10px;
+    padding: 4px 14px;
     border-radius: 10px;
     cursor: pointer;
   }
   .m-nav-btn.active {
     color: var(--indigo);
     background: var(--indigo-soft);
+  }
+  .m-nav-ico {
+    position: relative;
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1.1;
+  }
+  .m-badge {
+    position: absolute;
+    top: -4px;
+    right: -10px;
+    background: var(--amber-bright);
+    color: #181C2E;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 99px;
+    line-height: 1.2;
+  }
+  .m-badge.hidden {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .modal-card {
+    max-height: 94vh;
+    border-radius: 18px 18px 0 0;
+  }
+  .modal-header {
+    padding: 12px 14px;
+  }
+  .modal-body {
+    padding: 12px 14px 20px;
+  }
+  .preview-tabs {
+    gap: 6px;
+  }
+  .preview-tab {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .preview-sheet {
+    padding: 12px;
+    overflow-x: auto;
+  }
+  .watermark {
+    position: static;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .preview-sheet table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 12px;
   }
 }
 
@@ -1372,9 +1591,9 @@ table.dash-table th {
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav" aria-label="Điều hướng di động">
-    <button class="m-nav-btn active" data-view-btn="market"><span>🛒</span><span>Chợ</span></button>
-    <button class="m-nav-btn" data-view-btn="purchases"><span>📂</span><span>Đã mua</span></button>
-    <button class="m-nav-btn" data-view-btn="seller"><span>💼</span><span>Người bán</span></button>
+    <button class="m-nav-btn active" data-view-btn="market"><span class="m-nav-ico">🛒</span><span>Chợ</span></button>
+    <button class="m-nav-btn" data-view-btn="purchases"><span class="m-nav-ico">📂<span id="m-purchases-count" class="m-badge hidden">0</span></span><span>Đã mua</span></button>
+    <button class="m-nav-btn" data-view-btn="seller"><span class="m-nav-ico">💼</span><span>Người bán</span></button>
   </nav>
 
   <!-- Modal 1: Chi tiết & 2 trang xem trước -->
@@ -1993,8 +2212,14 @@ window.CHO_CAY_DE_INITIAL = {
     document.querySelectorAll("[data-view-btn]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-view-btn") === ui.view);
     });
+    const count = state.purchasedIds.length;
     const pCount = document.getElementById("purchases-count");
-    if (pCount) pCount.textContent = String(state.purchasedIds.length);
+    if (pCount) pCount.textContent = String(count);
+    const mCount = document.getElementById("m-purchases-count");
+    if (mCount) {
+      mCount.textContent = String(count);
+      mCount.classList.toggle("hidden", count === 0);
+    }
   }
 
   // =========================================================================
@@ -2236,15 +2461,15 @@ window.CHO_CAY_DE_INITIAL = {
 
     return `
       <div class="panel-card" style="background:linear-gradient(135deg,#EEF1FC 0%,#FAF8F4 100%);">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;">
+        <div class="seller-banner-inner">
+          <div class="seller-profile">
             <div class="seller-avatar" style="width:46px;height:46px;font-size:16px;">${escapeHtml(state.currentUser.initials)}</div>
-            <div>
+            <div style="min-width:0;">
               <div style="font-size:16px;font-weight:800;color:var(--indigo-dark);">Kênh Người Bán · ${escapeHtml(state.currentUser.name)} (${escapeHtml(state.currentUser.cohort)})</div>
               <div style="font-size:12.5px;color:var(--text-muted);">Chuyên ngành ${escapeHtml(state.currentUser.major)} · Tài khoản đã xác minh bảng điểm A/A+</div>
             </div>
           </div>
-          <button class="btn btn-emerald" data-action="withdraw-sim">💸 Rút tiền thực nhận (${fmtVND(availableWithdraw)})</button>
+          <button class="btn btn-emerald seller-withdraw-btn" data-action="withdraw-sim">💸 Rút tiền thực nhận (${fmtVND(availableWithdraw)})</button>
         </div>
       </div>
 
@@ -2274,7 +2499,7 @@ window.CHO_CAY_DE_INITIAL = {
       <div class="two-col">
         <div class="panel-card">
           <h3 class="panel-title">📄 Tài liệu bạn đang đăng bán (${myDocs.length})</h3>
-          <div class="table-scroll">
+          <div class="table-scroll desktop-only">
             <table class="dash-table">
               <thead>
                 <tr>
@@ -2307,6 +2532,30 @@ window.CHO_CAY_DE_INITIAL = {
                 }).join("")}
               </tbody>
             </table>
+          </div>
+          <div class="mobile-card-list mobile-only">
+            ${myDocs.map((d) => {
+              const gross = d.price * d.sales;
+              const net = Math.round(gross * 0.8);
+              return `
+              <div class="m-item-card">
+                <div class="m-item-top">
+                  <span class="badge badge-code mono">${escapeHtml(d.code)}</span>
+                  ${d.verified
+                    ? `<span class="badge badge-verified">✓ Đang bán</span>`
+                    : `<span class="badge badge-pending">⏳ Chờ duyệt</span>`}
+                </div>
+                <div class="m-item-title">${escapeHtml(d.title)}</div>
+                <div class="m-item-metrics">
+                  <div class="m-metric-cell"><span>Giá bán</span><strong>${fmtVND(d.price)}</strong></div>
+                  <div class="m-metric-cell"><span>Đã bán</span><strong>${d.sales} lượt</strong></div>
+                  <div class="m-metric-cell"><span>Nhận (80%)</span><strong style="color:var(--emerald);">${fmtVND(net)}</strong></div>
+                </div>
+                ${!d.verified
+                  ? `<button class="btn btn-primary" style="width:100%;margin-top:8px;font-size:12px;" data-action="approve-doc" data-id="${d.id}">✓ Mô phỏng Nhóm duyệt ngay</button>`
+                  : ""}
+              </div>`;
+            }).join("")}
           </div>
         </div>
 
@@ -2373,7 +2622,7 @@ window.CHO_CAY_DE_INITIAL = {
                     <span>📎 Chọn file PDF / DOCX</span>
                     <input id="pub-file-input" type="file" accept=".pdf,.doc,.docx,application/pdf" style="display:none;" />
                   </label>
-                  <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Tùy chọn khi demo nhanh</span>
+                  <span class="upload-hint" style="font-size:12px;color:var(--text-muted);margin-left:8px;">Tùy chọn khi demo nhanh</span>
                   <div id="pub-file-info">
                     ${ui.pubFileName ? `<div class="file-pill"><span>📄 ${escapeHtml(ui.pubFileName)}</span><button type="button" class="upload-remove-btn" style="margin:0;padding:2px 7px;" data-action="remove-pub-file">×</button></div>` : ""}
                   </div>
@@ -2412,13 +2661,13 @@ window.CHO_CAY_DE_INITIAL = {
               <input type="checkbox" name="copyright" required checked style="margin-top:3px;" />
               <span>Tôi cam kết tài liệu do chính tôi tự biên soạn từ ghi chép học tập, không sao chép giáo trình hay đề thi lưu hành nội bộ có bản quyền.</span>
             </label>
-            <button type="submit" class="btn btn-primary">Đăng lên Chợ (Gửi kiểm duyệt sơ bộ)</button>
+            <button type="submit" class="btn btn-primary btn-submit-full">Đăng lên Chợ (Gửi kiểm duyệt sơ bộ)</button>
           </form>
         </div>
 
         <div class="panel-card">
           <h3 class="panel-title">🧾 Sổ giao dịch gần đây (Cập nhật trực tiếp)</h3>
-          <div class="table-scroll">
+          <div class="table-scroll desktop-only">
             <table class="dash-table">
               <thead>
                 <tr>
@@ -2444,6 +2693,23 @@ window.CHO_CAY_DE_INITIAL = {
                 `).join("")}
               </tbody>
             </table>
+          </div>
+          <div class="mobile-card-list mobile-only">
+            ${myTx.map((tx) => `
+              <div class="m-item-card">
+                <div class="m-item-top">
+                  <span class="mono" style="font-size:11.5px;font-weight:700;color:var(--indigo);">${escapeHtml(tx.id)}</span>
+                  <span style="font-size:11px;color:var(--text-muted);">${escapeHtml(tx.time)}</span>
+                </div>
+                <div class="m-item-title">${escapeHtml(tx.docTitle)}</div>
+                <div class="m-item-sub">Người mua: ${escapeHtml(tx.buyer)}</div>
+                <div class="m-item-metrics">
+                  <div class="m-metric-cell"><span>Giá</span><strong>${fmtVND(tx.gross)}</strong></div>
+                  <div class="m-metric-cell"><span>Phí 20%</span><strong style="color:#B45309;">−${fmtVND(tx.fee)}</strong></div>
+                  <div class="m-metric-cell"><span>Nhận 80%</span><strong style="color:var(--emerald);">+${fmtVND(tx.net)}</strong></div>
+                </div>
+              </div>
+            `).join("")}
           </div>
         </div>
       </div>
@@ -2580,8 +2846,8 @@ window.CHO_CAY_DE_INITIAL = {
               ${tagOptions.map((tg) => `<button type="button" class="chip ${ui.detailTags.includes(tg) ? "active" : ""}" style="font-size:11px;padding:3px 8px;" data-detail-tag="${escapeHtml(tg)}">${escapeHtml(tg)}</button>`).join("")}
             </div>
             <div style="display:flex;gap:6px;">
-              <input name="comment" placeholder="Nhập nhận xét của bạn..." style="flex:1;padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
-              <button type="submit" class="btn btn-amber" style="padding:7px 12px;">Gửi sao</button>
+              <input name="comment" placeholder="Nhập nhận xét của bạn..." style="flex:1;min-width:0;padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
+              <button type="submit" class="btn btn-amber" style="padding:7px 12px;flex-shrink:0;">Gửi sao</button>
             </div>
           </form>
         </div>
